@@ -1,0 +1,90 @@
+================================================================================
+ SISTEMA EXPERTO DE PLANIFICACIÓN DE MENÚ SEMANAL MULTILENGUAJE (NUTRIEXPERT)
+ GUÍA RÁPIDA DE INSTALACIÓN Y FUNCIONAMIENTO
+================================================================================
+
+Curso: Lenguajes de Programación
+Universidad Tecnológica del Perú (UTP)
+Integrantes: Fabricio Sebastian Pantoja Benites, Kevin Vargas Huaman
+Docente: José Espinal Teves
+
+--------------------------------------------------------------------------------
+ 1. REQUISITOS PREVIOS DEL SISTEMA
+--------------------------------------------------------------------------------
+- Sistema Operativo: Windows 10 / 11 (también compatible con Linux / macOS).
+- Python: Versión 3.10 o superior instalada (verificable con: py --version o python --version).
+- No requiere Node.js ni herramientas de empaquetado; el frontend se sirve de manera nativa.
+
+--------------------------------------------------------------------------------
+ 2. EJECUCIÓN RÁPIDA CON UN SOLO CLIC (WINDOWS)
+--------------------------------------------------------------------------------
+El proyecto cuenta con scripts automáticos listos para usar:
+
+1. [Recomendado] Iniciar la Interfaz Web:
+   - Haz doble clic sobre el archivo: "iniciar_interfaz_web.bat"
+   - El script levantará el servidor FastAPI y abrirá automáticamente tu navegador en:
+     http://127.0.0.1:8000
+
+2. Iniciar la Consola Interactiva (CLI):
+   - Haz doble clic sobre el archivo: "iniciar_consola_cli.bat"
+   - Podrás interactuar con el menú de 7 opciones para probar flujos, catálogo y perfiles.
+
+3. Instalar o Actualizar Dependencias:
+   - Si es la primera vez que ejecutas el proyecto en una máquina nueva, haz doble clic en:
+     "instalar_dependencias.bat"
+
+--------------------------------------------------------------------------------
+ 3. EJECUCIÓN MANUAL DESDE TERMINAL (POWERSHELL / CMD)
+--------------------------------------------------------------------------------
+Abre una ventana de comandos en la carpeta raíz del proyecto:
+
+A. Instalación de dependencias (FastAPI y Uvicorn):
+   py -m pip install -r python/requirements.txt
+
+B. Iniciar el Servidor Web (Frontend y API REST):
+   py server.py
+   -> Acceso web: http://127.0.0.1:8000
+   -> Documentación interactiva Swagger: http://127.0.0.1:8000/docs
+   -> Especificación OpenAPI JSON: http://127.0.0.1:8000/openapi.json
+
+C. Iniciar la Consola por Terminal (CLI Interactiva):
+   py python/src/main.py
+
+D. Atajos directos por línea de comandos:
+   py python/src/main.py Gabriel       (Flujo integrado completo para Gabriel)
+   py python/src/main.py Maria         (Flujo integrado completo para María)
+   py python/src/main.py --catalogo    (Ver catálogo culinario con tiempos e insumos)
+   py python/src/main.py --usuarios    (Ver usuarios registrados y despensas)
+   py python/src/main.py --scala       (Ejecutar exclusivamente la evaluación en Scala)
+   py python/src/main.py --prolog      (Ejecutar exclusivamente las reglas en Prolog)
+
+--------------------------------------------------------------------------------
+ 4. EJECUCIÓN INDEPENDIENTE DE MÓDULOS (OPCIONAL)
+--------------------------------------------------------------------------------
+- Módulo Scala (requiere SBT instalado):
+  cd scala
+  sbt run
+
+- Módulo Prolog (requiere SWI-Prolog instalado):
+  swipl prolog/reglas.pl
+  ?- recomendar(gabriel, Platillo).
+  ?- falta_ingrediente(gabriel, ensalada_quinua, Insumo).
+
+* Nota de portabilidad: El integrador en Python cuenta con evaluadores de respaldo
+incorporados que permiten ejecutar tanto la lógica funcional de Scala como las reglas
+de Prolog en cualquier computadora, incluso si SBT o SWI-Prolog no están en el PATH.
+
+--------------------------------------------------------------------------------
+ 5. ESTRUCTURA Y ORGANIZACIÓN DEL PROYECTO
+--------------------------------------------------------------------------------
+- server.py               : Servidor FastAPI que expone la API REST y sirve la interfaz web.
+- frontend/               : Interfaz gráfica web moderna (HTML5, CSS3, JavaScript vanilla).
+- data/                   : Archivos de datos JSON (usuarios, catálogo y resultados persistidos).
+- python/                 : Módulo integrador, modelos, utilidades y consola interactiva (CLI).
+- scala/                  : Código fuente funcional en Scala 2.13 (case classes y MenuService).
+- prolog/                 : Base de conocimientos declarativa (hechos.pl) y reglas deductivas (reglas.pl).
+- pruebas/                : Evidencias documentales de pruebas de Scala, Prolog y la integración.
+- docs/                   : Diapositivas para la presentación y sustentación final.
+- README.md               : Documentación general del repositorio.
+- Lenguajde de Porgramación Avance de Proyecto.docx.md : Informe técnico formal (18 secciones).
+================================================================================

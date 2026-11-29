@@ -1,0 +1,401 @@
+{
+  "usuario": {
+    "nombre": "Comensal",
+    "dieta": "sin_gluten",
+    "tiempoMax": 45,
+    "despensa": [
+      "pasta",
+      "tomate",
+      "queso",
+      "huevo",
+      "papa",
+      "cebolla",
+      "espinaca",
+      "albahaca",
+      "quinua",
+      "palta",
+      "limon"
+    ]
+  },
+  "estado_coherencia": true,
+  "modulo_scala": {
+    "modulo": "Scala",
+    "usuario": "Comensal",
+    "recomendados": [
+      {
+        "id": "ensalada_de_palta_y_tomate",
+        "nombre": "Ensalada de palta y tomate",
+        "tipo": "vegano",
+        "sinGluten": true,
+        "bajoGlucosa": true,
+        "tiempo": 10,
+        "requeridos": [
+          "palta",
+          "tomate",
+          "cebolla",
+          "limon"
+        ]
+      },
+      {
+        "id": "ensalada_quinua",
+        "nombre": "Ensalada de quinua",
+        "tipo": "vegano",
+        "sinGluten": true,
+        "bajoGlucosa": true,
+        "tiempo": 15,
+        "requeridos": [
+          "quinua",
+          "tomate",
+          "palta",
+          "limon"
+        ]
+      },
+      {
+        "id": "tortilla_de_espinaca",
+        "nombre": "Tortilla de espinaca",
+        "tipo": "vegetariano",
+        "sinGluten": true,
+        "bajoGlucosa": true,
+        "tiempo": 15,
+        "requeridos": [
+          "espinaca",
+          "huevo",
+          "cebolla",
+          "queso"
+        ]
+      },
+      {
+        "id": "tortilla_verduras",
+        "nombre": "Tortilla de verduras",
+        "tipo": "vegetariano",
+        "sinGluten": true,
+        "bajoGlucosa": false,
+        "tiempo": 20,
+        "requeridos": [
+          "huevo",
+          "papa",
+          "cebolla"
+        ]
+      }
+    ],
+    "menu_semanal": [
+      {
+        "dia": "Lunes",
+        "platillo": "Ensalada de palta y tomate"
+      },
+      {
+        "dia": "Martes",
+        "platillo": "Ensalada de quinua"
+      },
+      {
+        "dia": "Miércoles",
+        "platillo": "Tortilla de espinaca"
+      },
+      {
+        "dia": "Jueves",
+        "platillo": "Tortilla de verduras"
+      },
+      {
+        "dia": "Viernes",
+        "platillo": "Ensalada de palta y tomate"
+      },
+      {
+        "dia": "Sábado",
+        "platillo": "Ensalada de quinua"
+      },
+      {
+        "dia": "Domingo",
+        "platillo": "Tortilla de espinaca"
+      }
+    ],
+    "casi_posibles": [
+      {
+        "platillo": "Sopa de lentejas",
+        "tiempo": 40,
+        "faltantes": [
+          "lentejas",
+          "zanahoria"
+        ]
+      },
+      {
+        "platillo": "Ceviche de pescado",
+        "tiempo": 15,
+        "faltantes": [
+          "pescado",
+          "aji_amarillo"
+        ]
+      },
+      {
+        "platillo": "Crema de zapallo",
+        "tiempo": 25,
+        "faltantes": [
+          "zapallo",
+          "leche"
+        ]
+      },
+      {
+        "platillo": "Salteado de champiñones",
+        "tiempo": 15,
+        "faltantes": [
+          "champiñones",
+          "aceite"
+        ]
+      },
+      {
+        "platillo": "Guiso de garbanzos",
+        "tiempo": 35,
+        "faltantes": [
+          "garbanzos",
+          "zanahoria"
+        ]
+      },
+      {
+        "platillo": "Pescado a la plancha",
+        "tiempo": 20,
+        "faltantes": [
+          "pescado",
+          "ajo",
+          "aceite"
+        ]
+      },
+      {
+        "platillo": "Pastel de papa",
+        "tiempo": 45,
+        "faltantes": [
+          "leche"
+        ]
+      },
+      {
+        "platillo": "Pollo al horno con papas",
+        "tiempo": 45,
+        "faltantes": [
+          "pollo",
+          "oregano",
+          "ajo"
+        ]
+      },
+      {
+        "platillo": "Quinua con verduras salteadas",
+        "tiempo": 25,
+        "faltantes": [
+          "brocoli",
+          "zanahoria",
+          "choclo"
+        ]
+      }
+    ]
+  },
+  "modulo_prolog": {
+    "modulo": "Prolog",
+    "usuario": "Comensal",
+    "inferencias_recomendadas": [
+      "ensalada_quinua",
+      "tortilla_verduras",
+      "ensalada_de_palta_y_tomate",
+      "tortilla_de_espinaca"
+    ],
+    "inferencias_faltantes": {
+      "sopa_lentejas": [
+        "lentejas",
+        "zanahoria"
+      ],
+      "ceviche_pescado": [
+        "pescado",
+        "aji_amarillo"
+      ],
+      "crema_de_zapallo": [
+        "zapallo",
+        "leche"
+      ],
+      "salteado_de_champinones": [
+        "champiñones",
+        "aceite"
+      ],
+      "guiso_de_garbanzos": [
+        "garbanzos",
+        "zanahoria"
+      ],
+      "pescado_a_la_plancha": [
+        "pescado",
+        "ajo",
+        "aceite"
+      ],
+      "pastel_de_papa": [
+        "leche"
+      ],
+      "pollo_al_horno_con_papas": [
+        "pollo",
+        "oregano",
+        "ajo"
+      ],
+      "quinua_con_verduras": [
+        "brocoli",
+        "zanahoria",
+        "choclo"
+      ]
+    }
+  },
+  "platillos_recomendados": [
+    {
+      "id": "ensalada_de_palta_y_tomate",
+      "nombre": "Ensalada de palta y tomate",
+      "tipo": "vegano",
+      "sinGluten": true,
+      "bajoGlucosa": true,
+      "tiempo": 10,
+      "requeridos": [
+        "palta",
+        "tomate",
+        "cebolla",
+        "limon"
+      ]
+    },
+    {
+      "id": "ensalada_quinua",
+      "nombre": "Ensalada de quinua",
+      "tipo": "vegano",
+      "sinGluten": true,
+      "bajoGlucosa": true,
+      "tiempo": 15,
+      "requeridos": [
+        "quinua",
+        "tomate",
+        "palta",
+        "limon"
+      ]
+    },
+    {
+      "id": "tortilla_de_espinaca",
+      "nombre": "Tortilla de espinaca",
+      "tipo": "vegetariano",
+      "sinGluten": true,
+      "bajoGlucosa": true,
+      "tiempo": 15,
+      "requeridos": [
+        "espinaca",
+        "huevo",
+        "cebolla",
+        "queso"
+      ]
+    },
+    {
+      "id": "tortilla_verduras",
+      "nombre": "Tortilla de verduras",
+      "tipo": "vegetariano",
+      "sinGluten": true,
+      "bajoGlucosa": false,
+      "tiempo": 20,
+      "requeridos": [
+        "huevo",
+        "papa",
+        "cebolla"
+      ]
+    }
+  ],
+  "menu_semanal": [
+    {
+      "dia": "Lunes",
+      "platillo": "Ensalada de palta y tomate"
+    },
+    {
+      "dia": "Martes",
+      "platillo": "Ensalada de quinua"
+    },
+    {
+      "dia": "Miércoles",
+      "platillo": "Tortilla de espinaca"
+    },
+    {
+      "dia": "Jueves",
+      "platillo": "Tortilla de verduras"
+    },
+    {
+      "dia": "Viernes",
+      "platillo": "Ensalada de palta y tomate"
+    },
+    {
+      "dia": "Sábado",
+      "platillo": "Ensalada de quinua"
+    },
+    {
+      "dia": "Domingo",
+      "platillo": "Tortilla de espinaca"
+    }
+  ],
+  "platillos_faltantes": [
+    {
+      "platillo": "Sopa de lentejas",
+      "tiempo": 40,
+      "faltantes": [
+        "lentejas",
+        "zanahoria"
+      ]
+    },
+    {
+      "platillo": "Ceviche de pescado",
+      "tiempo": 15,
+      "faltantes": [
+        "pescado",
+        "aji_amarillo"
+      ]
+    },
+    {
+      "platillo": "Crema de zapallo",
+      "tiempo": 25,
+      "faltantes": [
+        "zapallo",
+        "leche"
+      ]
+    },
+    {
+      "platillo": "Salteado de champiñones",
+      "tiempo": 15,
+      "faltantes": [
+        "champiñones",
+        "aceite"
+      ]
+    },
+    {
+      "platillo": "Guiso de garbanzos",
+      "tiempo": 35,
+      "faltantes": [
+        "garbanzos",
+        "zanahoria"
+      ]
+    },
+    {
+      "platillo": "Pescado a la plancha",
+      "tiempo": 20,
+      "faltantes": [
+        "pescado",
+        "ajo",
+        "aceite"
+      ]
+    },
+    {
+      "platillo": "Pastel de papa",
+      "tiempo": 45,
+      "faltantes": [
+        "leche"
+      ]
+    },
+    {
+      "platillo": "Pollo al horno con papas",
+      "tiempo": 45,
+      "faltantes": [
+        "pollo",
+        "oregano",
+        "ajo"
+      ]
+    },
+    {
+      "platillo": "Quinua con verduras salteadas",
+      "tiempo": 25,
+      "faltantes": [
+        "brocoli",
+        "zanahoria",
+        "choclo"
+      ]
+    }
+  ]
+}

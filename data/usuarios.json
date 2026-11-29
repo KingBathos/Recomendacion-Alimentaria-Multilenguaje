@@ -1,0 +1,27 @@
+[
+  {
+    "nombre": "Gabriel",
+    "dieta": "vegetariano",
+    "tiempoMax": 30,
+    "despensa": ["pasta", "tomate", "queso", "huevo", "papa", "cebolla", "espinaca", "albahaca"]
+  },
+  {
+    "nombre": "Maria",
+    "dieta": "vegano",
+    "tiempoMax": 45,
+    "despensa": ["quinua", "tomate", "palta", "limon", "lentejas", "zanahoria", "cebolla"]
+  },
+  {
+    "nombre": "Carla",
+    "dieta": "sin_gluten",
+    "tiempoMax": 40,
+    "despensa": ["huevo", "papa", "cebolla", "lentejas", "zanahoria"]
+  },
+  {
+    "nombre": "Pedro",
+    "dieta": "omnivoro",
+    "tiempoMax": 35,
+    "despensa": ["carne", "cebolla", "tomate", "papa", "arroz", "zanahoria", "huevo"]
+  }
+]
+

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "NutriExpert - Ciclo de Vida de una Recomendación",
+    "output": "recommendation-flow-sequence.html",
+    "viewBox": [1060, 580],
+    "column_fit": "spread",
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "user", "type": "external", "label": "Comensal", "sublabel": "Navegador Web" },
+    { "id": "ui", "type": "frontend", "label": "Frontend SPA", "sublabel": "app.js / Interfaz" },
+    { "id": "api", "type": "backend", "label": "FastAPI Server", "sublabel": "server.py :8000" },
+    { "id": "integ", "type": "backend", "label": "Integrador", "sublabel": "integrador.py" },
+    { "id": "scala", "type": "backend", "label": "Módulo Scala", "sublabel": "MenuService" },
+    { "id": "prolog", "type": "database", "label": "Motor Prolog", "sublabel": "hechos.pl / reglas.pl" }
+  ],
+  "segments": [
+    { "from": 150, "to": 235, "label": "1. Captura de Parámetros y Solicitud" },
+    { "from": 248, "to": 415, "label": "2. Inferencia y Procesamiento Multilenguaje" },
+    { "from": 425, "to": 475, "label": "3. Consolidación y Despliegue en UI" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "user", "to": "ui", "y": 165, "label": "configurar dieta, despensa y tiempo", "variant": "default" },
+    { "id": "m2", "from": "user", "to": "ui", "y": 195, "label": "clic 'Generar Menú Semanal'", "variant": "emphasis" },
+    { "id": "m3", "from": "ui", "to": "api", "y": 225, "label": "POST /api/recomendar (UsuarioPayload)", "variant": "emphasis" },
+    { "id": "m4", "from": "api", "to": "integ", "y": 255, "label": "ejecutar_flujo_integrado(usuario)", "variant": "default" },
+    { "id": "m5", "from": "integ", "to": "scala", "y": 285, "label": "procesar_logica_scala(usuario, catalogo)", "variant": "emphasis" },
+    { "id": "m6", "from": "scala", "to": "integ", "y": 315, "label": "recomendados + menu 7 dias", "variant": "return" },
+    { "id": "m7", "from": "integ", "to": "prolog", "y": 345, "label": "consultar_prolog(usuario)", "variant": "emphasis" },
+    { "id": "m8", "from": "prolog", "to": "integ", "y": 375, "label": "metas unificadas + faltantes", "variant": "return" },
+    { "id": "m9", "from": "integ", "to": "api", "y": 405, "label": "resultado unificado con estado de coherencia", "variant": "return" },
+    { "id": "m10", "from": "api", "to": "ui", "y": 435, "label": "200 OK (JSON respuesta estructurada)", "variant": "return" },
+    { "id": "m11", "from": "ui", "to": "user", "y": 465, "label": "renderizar platillos, calendario y lista de compras", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "ui", "from": 195, "to": 470, "type": "frontend" },
+    { "participant": "api", "from": 225, "to": 440, "type": "backend" },
+    { "participant": "integ", "from": 255, "to": 410, "type": "backend" },
+    { "participant": "scala", "from": 285, "to": 320, "type": "backend" },
+    { "participant": "prolog", "from": 345, "to": 380, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Interacción de Usuario",
+      "items": [
+        "El comensal define su dieta, insumos en casa y tiempo disponible",
+        "Petición asíncrona HTTP con JSON tipado hacia FastAPI"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Integración y Paradigmas",
+      "items": [
+        "Scala ejecuta filtrado funcional inmutable y rotación de 7 días",
+        "Prolog unifica las cláusulas de Horn y deduce los insumos a comprar",
+        "El integrador valida la coherencia cruzada entre ambos paradigmas"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Presentación Inmediata",
+      "items": [
+        "La interfaz actualiza de forma reactiva las 4 vistas",
+        "Presenta recetas de preparación inmediata, menú semanal y compras"
+      ]
+    }
+  ]
+}

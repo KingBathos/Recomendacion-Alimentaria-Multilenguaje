@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0c74c119-ee0d-4aaa-b1ac-453eca1b349b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\architecture-nutriexpert-20261129-164000\\candidate.json",
+  "output": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\architecture-nutriexpert-20261129-164000\\nutriexpert-architecture.html",
+  "specification": {
+    "sha256": "e4b2e2213d9e5ccbb92ae1453dbad45c45b6286e9f703301f765f67974c40aac",
+    "bytes": 3862
+  },
+  "artifact": {
+    "sha256": "724c5427a3800ea2a16b5fa31539d88a4369308865e5ba2b23bb0275694d547d",
+    "bytes": 943979
+  }
+}

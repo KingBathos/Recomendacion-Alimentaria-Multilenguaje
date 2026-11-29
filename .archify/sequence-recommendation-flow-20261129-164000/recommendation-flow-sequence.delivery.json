@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e722eae7-82f8-43f8-928d-937d8ce8d4a7",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\candidate.json",
+  "output": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\recommendation-flow-sequence.html",
+  "specification": {
+    "sha256": "a48491bac9d0ecd72a3763f33d48aab601d1af950239584e6e20576529209254",
+    "bytes": 3871
+  },
+  "artifact": {
+    "sha256": "8e6377b92ed9f74916f91719d15b1afbbc6fe28c5759f325c92f394c67cd3b61",
+    "bytes": 937509
+  }
+}

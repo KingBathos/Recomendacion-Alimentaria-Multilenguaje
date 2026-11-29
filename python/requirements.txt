@@ -1,0 +1,5 @@
+# Requisitos del módulo de integración en Python y Servidor Web
+# Biblioteca estándar de Python 3.10+ (subprocess, json, pathlib, typing)
+# Framework web para la interfaz de usuario:
+fastapi>=0.100.0
+uvicorn>=0.20.0

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "NutriExpert - Modelo de Clases y Entidades del Dominio",
+    "subtitle": "Estructuras de datos, servicios funcionales en Scala, inferencia en Prolog e integración en Python.",
+    "output": "nutriexpert-models-class.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "usuario",
+      "label": "Usuario",
+      "kind": "record",
+      "sublabel": "Entidad del comensal y restricciones",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "nombre", "type": "String", "visibility": "public" },
+        { "name": "dieta", "type": "String", "visibility": "public" },
+        { "name": "tiempoMax", "type": "Int", "visibility": "public" },
+        { "name": "despensa", "type": "Ingredientes", "visibility": "public" }
+      ],
+      "methods": [
+        { "name": "toPrologQuery", "parameters": "", "returns": "String", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "integrador",
+      "label": "IntegradorSistema",
+      "kind": "class",
+      "sublabel": "Módulo integrador multiparadigma (Python)",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "menuService", "type": "MenuService", "visibility": "private" },
+        { "name": "prologEngine", "type": "MotorProlog", "visibility": "private" }
+      ],
+      "methods": [
+        { "name": "ejecutar_flujo_integrado", "parameters": "u: Usuario", "returns": "Dict[String, Any]", "visibility": "public" },
+        { "name": "verificar_coherencia", "parameters": "scala: Any, prolog: Any", "returns": "Boolean", "visibility": "private" }
+      ]
+    },
+    {
+      "id": "motor_prolog",
+      "label": "MotorProlog",
+      "kind": "class",
+      "sublabel": "Motor de inferencia lógica por unificación",
+      "row": 0,
+      "col": 2,
+      "methods": [
+        { "name": "deducirPlatillos", "parameters": "despensa: List[String]", "returns": "List[String]", "visibility": "public" },
+        { "name": "calcularFaltantes", "parameters": "plato: String, despensa: List[String]", "returns": "List[String]", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "ingredientes",
+      "label": "Ingredientes",
+      "kind": "record",
+      "sublabel": "Colección inmutable de insumos",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "lista", "type": "List[String]", "visibility": "public" }
+      ],
+      "methods": [
+        { "name": "contiene", "parameters": "ing: String", "returns": "Boolean", "visibility": "public" },
+        { "name": "diferencia", "parameters": "req: List[String]", "returns": "List[String]", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "menu_service",
+      "label": "MenuService",
+      "kind": "class",
+      "sublabel": "Servicio funcional de evaluación (Scala)",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        { "name": "esApto", "parameters": "u: Usuario, p: Platillo", "returns": "Boolean", "visibility": "public" },
+        { "name": "cabeEnTiempo", "parameters": "u: Usuario, p: Platillo", "returns": "Boolean", "visibility": "public" },
+        { "name": "recomendar", "parameters": "u: Usuario, cat: List[Platillo]", "returns": "List[Platillo]", "visibility": "public" },
+        { "name": "menuSemanal", "parameters": "platos: List[Platillo]", "returns": "List[(String, Platillo)]", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "platillo",
+      "label": "Platillo",
+      "kind": "record",
+      "sublabel": "Definición de receta nutricional",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "String", "visibility": "public" },
+        { "name": "nombre", "type": "String", "visibility": "public" },
+        { "name": "tipo", "type": "String", "visibility": "public" },
+        { "name": "sinGluten", "type": "Boolean", "visibility": "public" },
+        { "name": "tiempo", "type": "Int", "visibility": "public" },
+        { "name": "requeridos", "type": "List[String]", "visibility": "public" }
+      ],
+      "methods": [
+        { "name": "esViableCon", "parameters": "despensa: Ingredientes", "returns": "Boolean", "visibility": "public" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "rel1", "from": "integrador", "to": "menu_service", "kind": "dependency", "label": "evaluación funcional", "fromSide": "bottom", "toSide": "top" },
+    { "id": "rel2", "from": "integrador", "to": "motor_prolog", "kind": "dependency", "label": "deducción lógica", "fromSide": "right", "toSide": "left" },
+    { "id": "rel3", "from": "integrador", "to": "usuario", "kind": "dependency", "label": "recibe comensal", "fromSide": "left", "toSide": "right" },
+    { "id": "rel4", "from": "usuario", "to": "ingredientes", "kind": "composition", "label": "posee despensa", "fromSide": "bottom", "toSide": "top" },
+    { "id": "rel5", "from": "menu_service", "to": "platillo", "kind": "dependency", "label": "filtra catálogo", "fromSide": "right", "toSide": "left" },
+    { "id": "rel6", "from": "platillo", "to": "ingredientes", "kind": "association", "label": "demanda insumos", "fromSide": "bottom", "toSide": "bottom" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Modelado Orientado a Objetos y Tipado",
+      "items": [
+        "Representación de entidades de dominio en Python (Pydantic) y Scala (Case Classes)",
+        "Garantía de inmutabilidad y paso de parámetros estructurado"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Paradigmas Funcional y Lógico",
+      "items": [
+        "MenuService procesa colecciones con funciones puras y filtros inmutables",
+        "MotorProlog unifica cláusulas de Horn para deducir metas e insumos faltantes"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Módulo Integrador Central",
+      "items": [
+        "Coordinación desacoplada sin dependencias cíclicas",
+        "Validación cruzada automática del estado de coherencia"
+      ]
+    }
+  ]
+}

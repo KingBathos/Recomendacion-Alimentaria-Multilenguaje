@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d28484ef-864c-40b9-acc7-de07d99f3643",
+  "status": "current",
+  "command": "deliver",
+  "type": "class",
+  "input": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\candidate.json",
+  "output": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\nutriexpert-models-class.html",
+  "specification": {
+    "sha256": "0cbda5a735afd2fc0d9eabfb55728750d84f1cf702cb40e03d8e6533a82a7933",
+    "bytes": 6036
+  },
+  "artifact": {
+    "sha256": "4c9251cca1b8cb4450cde37df899b6f2759be55b9f6c706781c517f5556b5206",
+    "bytes": 958405
+  }
+}

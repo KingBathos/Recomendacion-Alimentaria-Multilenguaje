@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\candidate.json",
+    "sha256": "0cbda5a735afd2fc0d9eabfb55728750d84f1cf702cb40e03d8e6533a82a7933",
+    "bytes": 6036
+  },
+  "artifact": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\nutriexpert-models-class.html",
+    "sha256": "4c9251cca1b8cb4450cde37df899b6f2759be55b9f6c706781c517f5556b5206",
+    "bytes": 958405
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\nutriexpert-models-class.finalize.json",
+    "summaryReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\nutriexpert-models-class.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\class-nutriexpert-models-20261129-164000\\nutriexpert-models-class.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "not-declared",
+    "count": 0,
+    "guidance": "For a repository diagram, pin meta.repository and cite the source ranges on its primary elements, then rerun finalize."
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-29T21:40:46.025Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15631,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

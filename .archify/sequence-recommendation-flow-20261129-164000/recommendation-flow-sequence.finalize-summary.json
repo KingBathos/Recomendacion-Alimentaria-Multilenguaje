@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\candidate.json",
+    "sha256": "a48491bac9d0ecd72a3763f33d48aab601d1af950239584e6e20576529209254",
+    "bytes": 3871
+  },
+  "artifact": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\recommendation-flow-sequence.html",
+    "sha256": "8e6377b92ed9f74916f91719d15b1afbbc6fe28c5759f325c92f394c67cd3b61",
+    "bytes": 937509
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\recommendation-flow-sequence.finalize.json",
+    "summaryReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\recommendation-flow-sequence.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\sequence-recommendation-flow-20261129-164000\\recommendation-flow-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "not-declared",
+    "count": 0,
+    "guidance": "For a repository diagram, pin meta.repository and cite the source ranges on its primary elements, then rerun finalize."
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-29T21:40:46.025Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 12896,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

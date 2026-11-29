@@ -1,0 +1,182 @@
+[
+  {
+    "id": "pasta_napolitana",
+    "nombre": "Pasta a la napolitana",
+    "tipo": "vegetariano",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 20,
+    "requeridos": ["pasta", "tomate", "queso"]
+  },
+  {
+    "id": "ensalada_quinua",
+    "nombre": "Ensalada de quinua",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 15,
+    "requeridos": ["quinua", "tomate", "palta", "limon"]
+  },
+  {
+    "id": "chaufa_verduras",
+    "nombre": "Arroz chaufa de verduras",
+    "tipo": "vegano",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 25,
+    "requeridos": ["arroz", "zanahoria", "sillao", "cebolla"]
+  },
+  {
+    "id": "tortilla_verduras",
+    "nombre": "Tortilla de verduras",
+    "tipo": "vegetariano",
+    "sinGluten": true,
+    "bajoGlucosa": false,
+    "tiempo": 20,
+    "requeridos": ["huevo", "papa", "cebolla"]
+  },
+  {
+    "id": "lomo_saltado",
+    "nombre": "Lomo saltado",
+    "tipo": "omnivoro",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 30,
+    "requeridos": ["carne", "cebolla", "tomate", "papa"]
+  },
+  {
+    "id": "aji_de_gallina",
+    "nombre": "Aji de gallina",
+    "tipo": "omnivoro",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 45,
+    "requeridos": ["pollo", "pan", "aji_amarillo", "leche"]
+  },
+  {
+    "id": "sopa_lentejas",
+    "nombre": "Sopa de lentejas",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 40,
+    "requeridos": ["lentejas", "zanahoria", "cebolla"]
+  },
+  {
+    "id": "tallarines_verdes",
+    "nombre": "Tallarines verdes",
+    "tipo": "vegetariano",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 30,
+    "requeridos": ["pasta", "espinaca", "queso", "albahaca"]
+  },
+  {
+    "id": "arroz_con_pollo",
+    "nombre": "Arroz con pollo",
+    "tipo": "omnivoro",
+    "sinGluten": false,
+    "bajoGlucosa": false,
+    "tiempo": 40,
+    "requeridos": ["arroz", "pollo", "arveja", "zanahoria"]
+  },
+  {
+    "id": "ceviche_pescado",
+    "nombre": "Ceviche de pescado",
+    "tipo": "omnivoro",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 15,
+    "requeridos": ["pescado", "limon", "cebolla", "aji_amarillo"]
+  },
+  {
+    "id": "crema_de_zapallo",
+    "nombre": "Crema de zapallo",
+    "tipo": "vegetariano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 25,
+    "requeridos": ["zapallo", "leche", "queso", "cebolla"]
+  },
+  {
+    "id": "salteado_de_champinones",
+    "nombre": "Salteado de champiñones",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 15,
+    "requeridos": ["champiñones", "cebolla", "tomate", "aceite"]
+  },
+  {
+    "id": "guiso_de_garbanzos",
+    "nombre": "Guiso de garbanzos",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 35,
+    "requeridos": ["garbanzos", "espinaca", "tomate", "zanahoria"]
+  },
+  {
+    "id": "pescado_a_la_plancha",
+    "nombre": "Pescado a la plancha",
+    "tipo": "omnivoro",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 20,
+    "requeridos": ["pescado", "limon", "ajo", "aceite"]
+  },
+  {
+    "id": "pastel_de_papa",
+    "nombre": "Pastel de papa",
+    "tipo": "vegetariano",
+    "sinGluten": true,
+    "bajoGlucosa": false,
+    "tiempo": 45,
+    "requeridos": ["papa", "queso", "leche", "huevo"]
+  },
+  {
+    "id": "ensalada_de_palta_y_tomate",
+    "nombre": "Ensalada de palta y tomate",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 10,
+    "requeridos": ["palta", "tomate", "cebolla", "limon"]
+  },
+  {
+    "id": "pollo_al_horno_con_papas",
+    "nombre": "Pollo al horno con papas",
+    "tipo": "omnivoro",
+    "sinGluten": true,
+    "bajoGlucosa": false,
+    "tiempo": 45,
+    "requeridos": ["pollo", "papa", "oregano", "ajo"]
+  },
+  {
+    "id": "quinua_con_verduras",
+    "nombre": "Quinua con verduras salteadas",
+    "tipo": "vegano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 25,
+    "requeridos": ["quinua", "brocoli", "zanahoria", "choclo"]
+  },
+  {
+    "id": "estofado_de_carne",
+    "nombre": "Estofado de carne",
+    "tipo": "omnivoro",
+    "sinGluten": true,
+    "bajoGlucosa": false,
+    "tiempo": 50,
+    "requeridos": ["carne", "papa", "zanahoria", "arveja"]
+  },
+  {
+    "id": "tortilla_de_espinaca",
+    "nombre": "Tortilla de espinaca",
+    "tipo": "vegetariano",
+    "sinGluten": true,
+    "bajoGlucosa": true,
+    "tiempo": 15,
+    "requeridos": ["espinaca", "huevo", "cebolla", "queso"]
+  }
+]

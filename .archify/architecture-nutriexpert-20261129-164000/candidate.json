@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "NutriExpert - Arquitectura Multilenguaje",
+    "output": "nutriexpert-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "comensal",
+      "type": "external",
+      "label": "Comensal",
+      "sublabel": "Navegador Web"
+    },
+    {
+      "id": "frontend_spa",
+      "type": "frontend",
+      "label": "Frontend SPA",
+      "sublabel": "HTML5 / CSS / Vanilla JS"
+    },
+    {
+      "id": "api_server",
+      "type": "backend",
+      "label": "API REST FastAPI",
+      "sublabel": "server.py :8000"
+    },
+    {
+      "id": "integrador",
+      "type": "backend",
+      "label": "Módulo Integrador",
+      "sublabel": "integrador.py"
+    },
+    {
+      "id": "modulo_scala",
+      "type": "backend",
+      "label": "Motor Funcional Scala",
+      "sublabel": "MenuService / Inmutabilidad"
+    },
+    {
+      "id": "modulo_prolog",
+      "type": "database",
+      "label": "Motor Lógico Prolog",
+      "sublabel": "SWI-Prolog / Cláusulas de Horn"
+    },
+    {
+      "id": "catalogo_datos",
+      "type": "database",
+      "label": "Base de Conocimientos",
+      "sublabel": "platillos.json / 20 recetas"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Capa de Presentación (Cliente)",
+      "wraps": ["comensal", "frontend_spa"]
+    },
+    {
+      "kind": "region",
+      "label": "Capa Integradora y API (Python)",
+      "wraps": ["api_server", "integrador"]
+    },
+    {
+      "kind": "region",
+      "label": "Capas de Inferencia y Lógica Especializada",
+      "wraps": ["modulo_scala", "modulo_prolog", "catalogo_datos"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-ui",
+      "from": "comensal",
+      "to": "frontend_spa",
+      "label": "interacción de parámetros",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-to-api",
+      "from": "frontend_spa",
+      "to": "api_server",
+      "label": "POST /api/recomendar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-integrador",
+      "from": "api_server",
+      "to": "integrador",
+      "label": "ejecutar flujo",
+      "variant": "default"
+    },
+    {
+      "id": "integrador-to-scala",
+      "from": "integrador",
+      "to": "modulo_scala",
+      "label": "procesamiento funcional",
+      "variant": "default"
+    },
+    {
+      "id": "integrador-to-prolog",
+      "from": "integrador",
+      "to": "modulo_prolog",
+      "label": "unificación y deducción",
+      "variant": "default"
+    },
+    {
+      "id": "integrador-to-data",
+      "from": "integrador",
+      "to": "catalogo_datos",
+      "label": "lectura de recetas",
+      "variant": "dashed"
+    },
+    {
+      "id": "api-response",
+      "from": "api_server",
+      "to": "frontend_spa",
+      "label": "menú semanal JSON",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Capa de Presentación",
+      "items": [
+        "SPA responsiva sin frameworks pesados",
+        "Formulario guiado en 3 pasos con autocompletado",
+        "Dashboard con calendario de 7 días y lista de compras"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Integración y Paradigmas",
+      "items": [
+        "Python actúa como integrador central y servidor API REST",
+        "Scala aporta modelado funcional puro, case classes y rotación cíclica",
+        "Prolog aporta unificación de metas, resolución lógica y cálculo de faltantes"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Consistencia y Resiliencia",
+      "items": [
+        "Verificación cruzada de coherencia entre Scala y Prolog",
+        "Normalización inteligente de sinónimos en despensa",
+        "Manejo de contingencias para garantizar disponibilidad"
+      ]
+    }
+  ]
+}

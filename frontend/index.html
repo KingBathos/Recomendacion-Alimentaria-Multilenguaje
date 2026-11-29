@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriExpert</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Definición de Iconos SVG Propios del Sistema -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- Logo / Escudo Culinario -->
+    <symbol id="icon-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </symbol>
+    <!-- Reloj / Tiempo -->
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polyline points="12 6 12 12 16 14"></polyline>
+    </symbol>
+    <!-- Usuario / Perfil -->
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </symbol>
+    <!-- Hoja / Dieta Vegetariana y Vegana -->
+    <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+    </symbol>
+    <!-- Trigo Tachado / Sin Gluten -->
+    <symbol id="icon-gluten-free" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m2 2 20 20M7 15a6 6 0 0 1 0-12c3.31 0 6 2.69 6 6M17 9a6 6 0 0 1 0 12c-3.31 0-6-2.69-6-6"></path>
+    </symbol>
+    <!-- Plato / Dieta Omnívora -->
+    <symbol id="icon-plate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <circle cx="12" cy="12" r="4"></circle>
+    </symbol>
+    <!-- Check / Aprobado -->
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    <!-- Alerta / Advertencia -->
+    <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </symbol>
+    <!-- Rayo / Ejecución -->
+    <symbol id="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+    </symbol>
+    <!-- Calendario / Menú Semanal -->
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+      <line x1="16" y1="2" x2="16" y2="6"></line>
+      <line x1="8" y1="2" x2="8" y2="6"></line>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+    </symbol>
+    <!-- Carrito / Compras -->
+    <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </symbol>
+    <!-- Catálogo / Libro -->
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </symbol>
+    <!-- Comida / Plato de Platillos -->
+    <symbol id="icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2v20M22 2v20M2 2v7a4 4 0 0 0 4 4v9M6 2v7M10 2v7a4 4 0 0 1-4 4"></path>
+    </symbol>
+    <!-- Buscar -->
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </symbol>
+    <!-- Añadir / Plus -->
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </symbol>
+    <!-- Cerrar / Remover -->
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </symbol>
+  </svg>
+
+  <!-- Encabezado de la Aplicación -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg class="ui-icon" width="24" height="24"><use href="#icon-brand"></use></svg>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">NutriExpert</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal (Grid Ergonómico: Panel Lateral Compacto + Dashboard de Resultados) -->
+  <main class="app-main">
+    <!-- Columna 1: Panel de Control Lateral Compacto (Sin huecos vacíos) -->
+    <aside class="control-panel">
+      <div class="panel-card">
+        <div class="card-caption">
+          <span class="badge-tag">CONFIGURACIÓN</span>
+          <h2 class="card-heading">Preferencias del Menú</h2>
+        </div>
+
+        <!-- Formulario Compacto con Pasos Claros -->
+        <form id="userForm" class="form-container">
+          <!-- 1. Régimen Dietario -->
+          <div class="control-group form-step">
+            <div class="step-header">
+              <span class="step-badge">1</span>
+              <label for="userDiet" class="step-title">Régimen Dietario</label>
+            </div>
+            <div class="select-wrapper">
+              <select id="userDiet" class="form-select">
+                <option value="omnivoro">Omnívoro (Sin restricciones)</option>
+                <option value="vegetariano" selected>Vegetariano (Sin carnes)</option>
+                <option value="vegano">Vegano (100% de origen vegetal)</option>
+                <option value="sin_gluten">Sin Gluten (Apto para celíacos)</option>
+                <option value="bajo_en_glucosa">Bajo en Glucosa (Bajo índice glucémico)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 2. Despensa de Insumos -->
+          <div class="control-group form-step">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-badge">2</span>
+                <span class="step-title">Despensa en Casa</span>
+              </div>
+              <span id="pantryCount" class="step-counter-tag">8 insumos</span>
+            </div>
+
+            <!-- Fichas Activas de Despensa -->
+            <div class="chips-viewport" id="pantryChips">
+              <!-- Renderizado dinámico de fichas -->
+            </div>
+
+            <!-- Entrada Rápida de Insumo -->
+            <div class="input-addon-group">
+              <input type="text" id="newIngredientInput" list="allIngredientsDatalist" class="form-input" placeholder="Ej. tomate, huevo, pasta..." autocomplete="off">
+              <datalist id="allIngredientsDatalist">
+                <!-- Opciones cargadas automáticamente -->
+              </datalist>
+              <button type="button" id="btnAddIngredient" class="btn-addon">
+                <svg class="ui-icon" width="13" height="13"><use href="#icon-plus"></use></svg>
+                <span>Añadir</span>
+              </button>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <div class="pantry-quick-actions">
+              <button type="button" id="btnAddAllCatalog" class="btn-quick-action" title="Carga todos los ingredientes disponibles en el catálogo">
+                <svg class="ui-icon" width="12" height="12"><use href="#icon-plus"></use></svg>
+                <span>Cargar catálogo</span>
+              </button>
+              <button type="button" id="btnClearPantry" class="btn-quick-action action-danger" title="Vacía todos los insumos de la despensa">
+                <svg class="ui-icon" width="12" height="12"><use href="#icon-x"></use></svg>
+                <span>Vaciar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Tiempo Disponible -->
+          <div class="control-group form-step">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-badge">3</span>
+                <label for="userTime" class="step-title">Tiempo Máximo</label>
+              </div>
+              <span id="timeDisplay" class="time-metric-badge">30 min</span>
+            </div>
+            <input type="range" id="userTime" class="form-range" min="15" max="60" step="5" value="30">
+            <div class="range-markers">
+              <span>15m</span>
+              <span>30m</span>
+              <span>45m</span>
+              <span>60m</span>
+            </div>
+          </div>
+
+          <!-- Botón de Ejecución Primaria -->
+          <div class="action-block">
+            <button type="submit" id="btnRunIntegrated" class="btn-execute">
+              <svg class="ui-icon" width="18" height="18"><use href="#icon-bolt"></use></svg>
+              <span>Generar Menú Semanal</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Columna 2: Dashboard de Resultados y Pestañas Segmentadas -->
+    <section class="results-panel">
+      <!-- Barra de Pestañas Segmentada -->
+      <nav class="navigation-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="tabRecommended" role="tab" aria-selected="true">
+          <svg class="ui-icon" width="16" height="16"><use href="#icon-utensils"></use></svg>
+          <span class="tab-label">Platillos Viables</span>
+          <span class="tab-indicator" id="badgeRecommended">3</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tabWeeklyMenu" role="tab" aria-selected="false">
+          <svg class="ui-icon" width="16" height="16"><use href="#icon-calendar"></use></svg>
+          <span class="tab-label">Menú Semanal</span>
+          <span class="tab-indicator" id="badgeWeekly">7 días</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tabMissing" role="tab" aria-selected="false">
+          <svg class="ui-icon" width="16" height="16"><use href="#icon-cart"></use></svg>
+          <span class="tab-label">Lista de Compras</span>
+          <span class="tab-indicator indicator-warn" id="badgeMissing">2</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tabCatalog" role="tab" aria-selected="false">
+          <svg class="ui-icon" width="16" height="16"><use href="#icon-book"></use></svg>
+          <span class="tab-label">Catálogo Gastronómico</span>
+          <span class="tab-indicator" id="badgeCatalog">20</span>
+        </button>
+      </nav>
+
+      <!-- Vistas de Contenido -->
+      <div class="content-viewport">
+        <!-- 1. Platillos Recomendados -->
+        <article class="tab-section active" id="tabRecommended">
+          <div class="section-heading-group">
+            <div>
+              <h3 class="section-title">Platillos de Preparación Inmediata</h3>
+              <p class="section-subtitle">Evaluados funcionalmente en Scala y deducidos por unificación lógica en Prolog con tu despensa actual.</p>
+            </div>
+          </div>
+          <div class="dishes-cards-grid" id="recommendedGrid">
+            <!-- Tarjetas renderizadas dinámicamente -->
+          </div>
+        </article>
+
+        <!-- 2. Menú Semanal (Rotación Cíclica de 7 Días) -->
+        <article class="tab-section" id="tabWeeklyMenu">
+          <div class="section-heading-group">
+            <div>
+              <h3 class="section-title">Programación del Menú Semanal</h3>
+              <p class="section-subtitle">Distribución secuencial inmutable de 7 días calculada por MenuService sobre las recetas recomendadas.</p>
+            </div>
+          </div>
+          <div class="calendar-strip" id="weeklySchedule">
+            <!-- 7 días renderizados dinámicamente -->
+          </div>
+        </article>
+
+        <!-- 3. Lista de Compras (Platillos Casi Listos) -->
+        <article class="tab-section" id="tabMissing">
+          <div class="section-heading-group">
+            <div>
+              <h3 class="section-title">Platillos Compatibles pero Incompletos</h3>
+              <p class="section-subtitle">Cumplen tu tiempo y dieta. El sistema deduce los insumos específicos que debes comprar para prepararlos.</p>
+            </div>
+          </div>
+          <div class="missing-cards-grid" id="missingGrid">
+            <!-- Tarjetas de faltantes -->
+          </div>
+        </article>
+
+        <!-- 4. Catálogo Gastronómico -->
+        <article class="tab-section" id="tabCatalog">
+          <div class="section-heading-group header-with-search">
+            <div>
+              <h3 class="section-title">Catálogo de la Base de Conocimientos</h3>
+              <p class="section-subtitle">Base de datos compartida entre las case classes de Scala y los hechos declarativos de Prolog.</p>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">
+                <svg class="ui-icon" width="16" height="16"><use href="#icon-search"></use></svg>
+              </span>
+              <input type="text" id="catalogSearch" class="search-input" placeholder="Buscar por platillo, tipo o insumo...">
+            </div>
+          </div>
+
+          <div class="table-scroll-container">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 25%;">Platillo</th>
+                  <th scope="col" style="width: 17%;">Régimen</th>
+                  <th scope="col" style="width: 18%;">Gluten</th>
+                  <th scope="col" style="width: 12%;">Tiempo</th>
+                  <th scope="col" style="width: 28%;">Ingredientes Requeridos</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody">
+                <!-- Filas del catálogo -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-meta">
+        <strong>NutriExpert</strong> — Planificación Alimentaria Inteligente
+        <span>Universidad Tecnológica del Perú (UTP) · Facultad de Ingeniería de Sistemas e Informática</span>
+      </div>
+      <div class="footer-credits">
+        <span>Integrantes: Fabricio Sebastian Pantoja Benites &amp; Kevin Vargas Huaman</span>
+        <span>Docente: José Espinal Teves · Curso: Lenguajes de Programación</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
