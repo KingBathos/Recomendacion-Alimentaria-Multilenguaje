@@ -170,29 +170,29 @@ El proyecto incluye un **Frontend Web moderno, reactivo y 100% responsivo** desa
 
 ```
 +--------------------------------------------------------------------------+
-|                       NUTRIEXPERT MULTILENGUAJE                          |
-|                       Sistema Experto de Menú Semanal                    |
+|  NUTRIEXPERT                                                             |
 +--------------------------------------------------------------------------+
-|  PANEL DE PREFERENCIAS CULINARIAS |  DASHBOARD DE RESULTADOS             |
-|  1. Régimen Dietario:             |  [Pestañas de Navegación]:           |
-|     (Vegano, Vegetariano,         |  * Platillos Viables (Tarjetas)      |
-|      Sin Gluten, Omnívoro,        |  * Menú Semanal (Lunes a Domingo)    |
-|      Bajo en Glucosa)             |  * Lista de Compras (Faltantes)      |
-|  2. Despensa e Insumos:           |  * Catálogo Gastronómico Completo    |
-|     - Desplegable categorizado    |                                      |
-|     - Chips activos con conteo    |                                      |
-|     - Autocompletado predictivo   |                                      |
-|  3. Tiempo Disponible (Slider)    |  [Grid de Contenido Seleccionado]    |
-|                                   |                                      |
-|  [ Generar Menú Semanal ]         |                                      |
+|  PANEL DE PREFERENCIAS (Izquierda) |  DASHBOARD DE RESULTADOS (Derecha)  |
+|  1. Régimen Dietario:              |  [Pestañas de Navegación]:          |
+|     (Vegano, Vegetariano,          |  * Platillos Viables (Tarjetas)     |
+|      Sin Gluten, Omnívoro,         |  * Menú Semanal (Lunes a Domingo)   |
+|      Bajo en Glucosa)              |  * Lista de Compras (Faltantes)     |
+|  2. Despensa e Insumos (30):       |  * Catálogo Gastronómico (20)       |
+|     - Desplegable categorizado     |                                     |
+|     - Chips activos con conteo     |  [Grid de Contenido Seleccionado]   |
+|     - Autocompletado predictivo    |  - Insignias de dieta y tiempo      |
+|  3. Tiempo Disponible (Slider)     |  - Etiquetas estilizadas de gluten  |
+|                                    |    (LIBRE DE GLUTEN / CONTIENE)     |
+|  [ Generar Menú Semanal ]          |                                     |
 +--------------------------------------------------------------------------+
 ```
 
 ### Principios de Diseño Visual Aplicados:
-* **Jerarquía Visual y Escala:** Ordenamiento por importancia visual; los títulos principales, botones de acción primaria y métricas clave cuentan con mayor tamaño, peso tipográfico y elevación, mientras que los metadatos secundarios usan tonos neutros y tipografía compacta.
-* **Composición y Adaptabilidad Responsiva:** Maquetación con CSS Grid y Flexbox estructurada para pantallas ultra-anchas, escritorios, laptops, tablets y dispositivos móviles con puntos de quiebre definidos (`1100px`, `860px` y `500px`).
+* **Jerarquía Visual y Escala:** Ordenamiento por importancia visual; cabecera minimalista (`NutriExpert`), botones de acción primaria con mayor peso tipográfico y elevación, mientras que los metadatos secundarios usan tonos neutros y tipografía compacta.
+* **Composición Ergonómica de 2 Columnas:** Maquetación con CSS Grid y Flexbox estructurada en panel lateral izquierdo compacto para preferencias y área principal derecha para resultados, adaptable a pantallas ultra-anchas, escritorios, laptops, tablets y dispositivos móviles (`1100px`, `860px` y `500px`).
 * **Iconografía Vectorial Propia (Sin Emojis):** Implementación de un catálogo de símbolos vectoriales SVG nativos (`<symbol>` y `<use>`) diseñados para el dominio del sistema (tiempo, dietas, insumos, checks de validación, calendario y código).
-* **Contraste y Accesibilidad Cromática:** Paleta basada en tonos esmeralda, slate neutro y acentos semánticos de alta legibilidad que cumplen con los estándares de contraste WCAG.
+* **Contraste y Paleta Cromática Refinada:** Paleta basada en Azul Zafiro / Cobalto Real (`#1e3a8a`, `#2563eb`) y Slate Navy (`#0f172a`), evitando el exceso de blanco puro mediante fondos pizarra suaves y acentos semánticos multicromáticos para dietas y distintivos de gluten (`LIBRE DE GLUTEN` y `CONTIENE GLUTEN`).
+* **Catálogo Gastronómico Ampliado:** Base de recetas expandida a **20 platillos** y **30 ingredientes únicos** categorizados para mayor variedad en las recomendaciones y menús semanales.
 * **Gestor Visual de Despensa:** Sistema interactivo de *chips* para añadir y remover ingredientes en tiempo real, complementado con sugerencias rápidas.
 * **Control Deslizante de Tiempo:** *Slider* calibrado de 15 a 60 minutos con actualización instantánea.
 * **Validación de Coherencia Cruzada:** Verificación algorítmica de la concordancia de resultados entre la lógica funcional de Scala y la deductiva de Prolog.
@@ -251,6 +251,12 @@ El sistema implementa una arquitectura multilenguaje que distribuye responsabili
 | **Prolog** | Lógico Declarativo | Base de conocimientos declarativa, unificación de términos, resolución de cláusulas y deducción de faltantes. |
 | **Python** | Imperativo / Scripting | Integrador central, servidor HTTP REST (FastAPI), gestión de subprocesos y persistencia en JSON. |
 
+### Diagramas Interactivos de Arquitectura y Diseño (Archify)
+El repositorio incluye tres diagramas autónomos en formato HTML interactivo (tema claro/oscuro, animación de flujo y exportación SVG/PNG):
+* **Arquitectura Multilenguaje:** `.archify/architecture-nutriexpert-20261129-164000/nutriexpert-architecture.html`
+* **Secuencia de Recomendación (`POST /api/recomendar`):** `.archify/sequence-recommendation-flow-20261129-164000/recommendation-flow-sequence.html`
+* **Modelo de Clases y Entidades del Dominio:** `.archify/class-nutriexpert-models-20261129-164000/nutriexpert-models-class.html`
+
 ---
 
 ## 6. Estructura del Repositorio
@@ -258,10 +264,13 @@ El sistema implementa una arquitectura multilenguaje que distribuye responsabili
 ```
 Lenguajde de Programacion/
 │
+├── .gitignore                                         <- Exclusiones de Git (cachés, targets, venv)
 ├── README.md                                          <- Este documento
 ├── INSTRUCCIONES.txt                                  <- Guía rápida de instalación y ejecución sin formato
 ├── INSTRUCCIONES.md                                   <- Guía rápida de instalación y ejecución en Markdown
 ├── Lenguajde de Porgramación Avance de Proyecto.docx.md <- Informe Técnico Final (18 secciones)
+│
+├── .archify/                                          <- Diagramas interactivos HTML (Arquitectura, Secuencia, Clases)
 │
 ├── iniciar_interfaz_web.bat                           <- Script de 1 clic para iniciar la interfaz web
 ├── iniciar_consola_cli.bat                            <- Script de 1 clic para iniciar la consola interactiva
@@ -275,7 +284,7 @@ Lenguajde de Programacion/
 │
 ├── data/
 │   ├── usuarios.json                                  <- Perfiles de prueba registrados
-│   ├── platillos.json                                 <- Catálogo de recetas gastronómicas
+│   ├── platillos.json                                 <- Catálogo ampliado (20 platillos y 30 ingredientes)
 │   └── resultados.json                                <- Salida persistida del flujo integrado
 │
 ├── scala/
@@ -396,3 +405,4 @@ py python/src/main.py --prolog      # Prueba únicamente las reglas de Prolog
 Proyecto desarrollado para el curso **Lenguajes de Programación** (Ciclo 6) en la **Universidad Tecnológica del Perú (UTP)**.  
 * Integrantes: Fabricio Sebastian Pantoja Benites, Kevin Vargas Huaman  
 * Docente: José Espinal Teves  
+* Repositorio Oficial: https://github.com/KingBathos/Recomendacion-Alimentaria-Multilenguaje

@@ -91,10 +91,11 @@ py python/src/main.py --prolog      # Inferencia deductiva exclusiva en Prolog
 * `iniciar_consola_cli.bat`: Script de inicio rápido de la consola por terminal con 1 clic.
 * `instalar_dependencias.bat`: Script de instalación automática de paquetes Python.
 * `frontend/`: Interfaz gráfica web moderna (HTML5, CSS3, JavaScript vanilla).
-* `data/`: Archivos JSON de perfiles (`usuarios.json`), recetas (`platillos.json`) y resultados (`resultados.json`).
+* `data/`: Archivos JSON de perfiles (`usuarios.json`), recetas (`platillos.json`, catálogo ampliado a 20 platillos y 30 ingredientes) y resultados (`resultados.json`).
 * `python/`: Módulo integrador, modelos, utilidades y consola interactiva (CLI).
 * `scala/`: Lógica funcional en Scala 2.13 (modelos inmutables y servicio de menús).
 * `prolog/`: Base de conocimientos (`hechos.pl`) y motor de inferencia (`reglas.pl`).
+* `.archify/`: Diagramas interactivos autónomos en HTML (Arquitectura, Secuencia y Clases) listos para abrir en cualquier navegador web.
 * `pruebas/`: Evidencias documentales de pruebas unitarias y de integración.
 * `docs/`: Diapositivas para la presentación final (`presentacion_final.md`).
 * `README.md`: Documentación técnica general.

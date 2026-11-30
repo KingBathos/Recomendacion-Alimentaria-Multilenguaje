@@ -79,10 +79,11 @@ de Prolog en cualquier computadora, incluso si SBT o SWI-Prolog no están en el 
 --------------------------------------------------------------------------------
 - server.py               : Servidor FastAPI que expone la API REST y sirve la interfaz web.
 - frontend/               : Interfaz gráfica web moderna (HTML5, CSS3, JavaScript vanilla).
-- data/                   : Archivos de datos JSON (usuarios, catálogo y resultados persistidos).
+- data/                   : Archivos de datos JSON (usuarios, catálogo de 20 platillos y 30 ingredientes, y resultados).
 - python/                 : Módulo integrador, modelos, utilidades y consola interactiva (CLI).
 - scala/                  : Código fuente funcional en Scala 2.13 (case classes y MenuService).
 - prolog/                 : Base de conocimientos declarativa (hechos.pl) y reglas deductivas (reglas.pl).
+- .archify/               : Diagramas interactivos HTML autónomos (Arquitectura, Secuencia y Clases).
 - pruebas/                : Evidencias documentales de pruebas de Scala, Prolog y la integración.
 - docs/                   : Diapositivas para la presentación y sustentación final.
 - README.md               : Documentación general del repositorio.
