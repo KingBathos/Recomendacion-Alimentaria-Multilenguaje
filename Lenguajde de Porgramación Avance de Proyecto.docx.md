@@ -738,8 +738,8 @@ La validación del sistema se estructuró en tres niveles metodológicos indepen
    * Se comprobó la generación secuencial del menú semanal mediante algoritmos de rotación cíclica sin mutación de estado.
 
 2. **Pruebas de Inferencia Lógica en Prolog (`pruebas/prueba_prolog.md`):**
-   * Se cargaron los archivos declarativos en el intérprete SWI-Prolog mediante `swipl prolog/reglas.pl`.
-   * Se evaluó la unificación y el árbol de búsqueda para la meta `recomendar(gabriel, P)`, deduciendo con exactitud matemática los tres platillos viables (`pasta_napolitana`, `tortilla_verduras`, `tallarines_verdes`).
+   * Se cargaron los archivos declarativos en el intérprete SWI-Prolog mediante `swipl prolog/reglas.pl` (y el script `prolog/consultas.pl`).
+   * Se evaluó la unificación y el árbol de búsqueda para la meta `recomendar(gabriel, P)`, deduciendo con exactitud matemática los cuatro platillos viables (`pasta_napolitana`, `tortilla_verduras`, `tallarines_verdes`, `tortilla_de_espinaca`).
    * Se validó el predicado `falta_ingrediente/3` mediante negación por falla (`\+ tiene(U, I)`), deduciendo los insumos exactos requeridos para platillos compatibles no preparables.
 
 3. **Pruebas de Integración y Servicios Web en Python (`pruebas/prueba_integracion.md`):**
@@ -750,12 +750,12 @@ La validación del sistema se estructuró en tres niveles metodológicos indepen
 ### **13.2 Casos de Prueba Representativos por Régimen Dietario**
 Para comprobar la adaptabilidad del sistema ante diversos perfiles nutricionales, se ejecutó una batería formal de pruebas con cuatro usuarios predefinidos:
 
-| Perfil | Dieta | Tiempo Máx | Despensa Disponible | Recomendaciones Inferidas | Menú Semanal Generado | Insumos Faltantes Identificados |
+| Perfil | Dieta | Tiempo Máx | Despensa Disponible | Recomendaciones Inferidas | Menú Semanal Generado | Insumos Faltantes Identificados (Catálogo 20) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gabriel** | Vegetariano | 30 min | pasta, tomate, queso, huevo, papa, cebolla, espinaca, albahaca | Pasta a la napolitana, Tortilla de verduras, Tallarines verdes | Rotación cíclica de los 3 platillos (Lunes a Domingo) | Ensalada de quinua (quinua, palta, limón); Chaufa de verduras (arroz, zanahoria, sillao) |
-| **María** | Vegano | 45 min | quinua, tomate, palta, limón, lentejas, zanahoria, cebolla | Ensalada de quinua, Sopa de lentejas | Alternancia de ensalada de quinua y sopa de lentejas | Chaufa de verduras (arroz, sillao) |
-| **Carla** | Sin gluten | 40 min | huevo, papa, cebolla, lentejas, zanahoria | Tortilla de verduras, Sopa de lentejas | Alternancia de tortilla de verduras y sopa de lentejas | Ensalada de quinua (quinua, tomate, palta, limón) |
-| **Pedro** | Omnívoro | 35 min | carne, cebolla, tomate, papa, arroz, zanahoria, huevo | Lomo saltado, Tortilla de verduras | Alternancia de lomo saltado y tortilla de verduras | Arroz con pollo (pollo, arveja); Ají de gallina (tiempo excede 35 min) |
+| **Gabriel** | Vegetariano | 30 min | pasta, tomate, queso, huevo, papa, cebolla, espinaca, albahaca | Tortilla de espinaca, Pasta a la napolitana, Tortilla de verduras, Tallarines verdes (4) | Rotación cíclica de los 4 platillos (Lunes a Domingo) | Ensalada de quinua (quinua, palta, limon); Arroz chaufa de verduras (arroz, zanahoria, sillao); Crema de zapallo (zapallo, leche); Salteado de champiñones (champiñones, aceite); Ensalada de palta y tomate (palta, limon); Quinua con verduras salteadas (quinua, brocoli, zanahoria, choclo) |
+| **María** | Vegano | 45 min | quinua, tomate, palta, limon, lentejas, zanahoria, cebolla | Ensalada de palta y tomate, Ensalada de quinua, Sopa de lentejas (3) | Rotación cíclica de los 3 platillos (Lunes a Domingo) | Arroz chaufa de verduras (arroz, sillao); Salteado de champiñones (champiñones, aceite); Guiso de garbanzos (garbanzos, espinaca); Quinua con verduras salteadas (quinua, brocoli, choclo) |
+| **Carla** | Sin gluten | 40 min | huevo, papa, cebolla, lentejas, zanahoria | Tortilla de verduras, Sopa de lentejas (2) | Alternancia de Tortilla de verduras y Sopa de lentejas | Ensalada de quinua; Ceviche de pescado; Crema de zapallo; Salteado de champiñones; Guiso de garbanzos; Pescado a la plancha; Ensalada de palta y tomate; Quinua con verduras salteadas; Tortilla de espinaca |
+| **Pedro** | Omnívoro | 35 min | carne, cebolla, tomate, papa, arroz, zanahoria, huevo | Tortilla de verduras, Lomo saltado (2) | Alternancia de Tortilla de verduras y Lomo saltado | Pasta a la napolitana; Ensalada de quinua; Arroz chaufa de verduras; Tallarines verdes; Ceviche de pescado; Crema de zapallo; Salteado de champiñones; Guiso de garbanzos; Pescado a la plancha; Ensalada de palta y tomate; Quinua con verduras salteadas; Tortilla de espinaca |
 
 ---
 
@@ -793,6 +793,7 @@ Al ejecutar el flujo por terminal mediante `py python/src/main.py Gabriel`, se o
  [2] PROCESAMIENTO FUNCIONAL (SCALA)
 --------------------------------------------------------------------
  -> Evaluación de restricciones, funciones de orden superior y colecciones inmutables.
+    * Tortilla de espinaca         (15 min) [Tipo: vegetariano]
     * Pasta a la napolitana        (20 min) [Tipo: vegetariano]
     * Tortilla de verduras         (20 min) [Tipo: vegetariano]
     * Tallarines verdes            (30 min) [Tipo: vegetariano]
@@ -802,25 +803,29 @@ Al ejecutar el flujo por terminal mediante `py python/src/main.py Gabriel`, se o
 --------------------------------------------------------------------
  -> Evaluación mediante unificación de términos y resolución de reglas de Horn.
  -> Predicado principal: recomendar(gabriel, Platillo)
- -> Hechos inferidos como verdaderos: ['pasta_napolitana', 'tortilla_verduras', 'tallarines_verdes']
+ -> Hechos inferidos como verdaderos: ['pasta_napolitana', 'tortilla_verduras', 'tallarines_verdes', 'tortilla_de_espinaca']
  -> Coherencia entre paradigmas: VALIDADA (100% de coincidencia)
 
 --------------------------------------------------------------------
  [4] RESULTADO CONSOLIDADO: MENÚ SEMANAL
 --------------------------------------------------------------------
- Lunes       : Pasta a la napolitana
- Martes      : Tortilla de verduras
- Miércoles   : Tallarines verdes
- Jueves      : Pasta a la napolitana
- Viernes     : Tortilla de verduras
- Sábado      : Tallarines verdes
- Domingo     : Pasta a la napolitana
+ Lunes       : Tortilla de espinaca
+ Martes      : Pasta a la napolitana
+ Miércoles   : Tortilla de verduras
+ Jueves      : Tallarines verdes
+ Viernes     : Tortilla de espinaca
+ Sábado      : Pasta a la napolitana
+ Domingo     : Tortilla de verduras
 
 --------------------------------------------------------------------
  [5] REPORTE DE INSUMOS FALTANTES PARA PLATILLOS COMPATIBLES
 --------------------------------------------------------------------
  -> Ensalada de quinua (15 min): Faltan [quinua, palta, limon]
  -> Arroz chaufa de verduras (25 min): Faltan [arroz, zanahoria, sillao]
+ -> Crema de zapallo (25 min): Faltan [zapallo, leche]
+ -> Salteado de champiñones (15 min): Faltan [champiñones, aceite]
+ -> Ensalada de palta y tomate (10 min): Faltan [palta, limon]
+ -> Quinua con verduras salteadas (25 min): Faltan [quinua, brocoli, zanahoria, choclo]
 
 ====================================================================
  Flujo completado exitosamente. Datos exportados a 'data/resultados.json'.

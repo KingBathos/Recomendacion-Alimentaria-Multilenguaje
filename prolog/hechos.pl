@@ -195,14 +195,17 @@ ingrediente_req(tortilla_de_espinaca, queso).
 usuario(gabriel).
 usuario(maria).
 usuario(carla).
+usuario(pedro).
 
 dieta(gabriel, vegetariano).
 dieta(maria,   vegano).
 dieta(carla,   sin_gluten).
+dieta(pedro,   omnivoro).
 
 tiempo_disponible(gabriel, 30).
 tiempo_disponible(maria,   45).
 tiempo_disponible(carla,   40).
+tiempo_disponible(pedro,   35).
 
 % tiene(Usuario, Ingrediente): despensa
 tiene(gabriel, pasta).    tiene(gabriel, tomate).   tiene(gabriel, queso).
@@ -215,3 +218,7 @@ tiene(maria, cebolla).
 
 tiene(carla, huevo).      tiene(carla, papa).       tiene(carla, cebolla).
 tiene(carla, lentejas).   tiene(carla, zanahoria).
+
+tiene(pedro, carne).      tiene(pedro, cebolla).    tiene(pedro, tomate).
+tiene(pedro, papa).       tiene(pedro, arroz).      tiene(pedro, zanahoria).
+tiene(pedro, huevo).

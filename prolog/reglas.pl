@@ -1,5 +1,6 @@
 % ===================== reglas.pl =====================
 :- consult(hechos).
+:- consult(recomendaciones).
 
 % compatible(DietaUsuario, TipoPlatillo)
 compatible(vegano,       vegano).
@@ -45,11 +46,3 @@ recomendar(U, P) :-
     apto_dieta(U, P),
     cabe_en_tiempo(U, P),
     tiene_todo(U, P).
-
-% Regla específica (ejemplo del enunciado): vegetariano con tomate,
-% queso y pasta -> pasta a la napolitana
-recomendar_directo(U, pasta_napolitana) :-
-    dieta(U, vegetariano),
-    tiene(U, tomate),
-    tiene(U, queso),
-    tiene(U, pasta).
