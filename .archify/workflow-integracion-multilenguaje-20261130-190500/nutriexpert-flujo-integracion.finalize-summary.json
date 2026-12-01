@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\candidate.json",
+    "sha256": "08cd3bd6c068acc6fef7c216516e568403480b6ea270e3321036f39998036648",
+    "bytes": 5673
+  },
+  "artifact": {
+    "path": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\nutriexpert-flujo-integracion.html",
+    "sha256": "e2914a46db718c1fdc0924236ecc31ba3ab78619d3a689286d05fa66a1bbd916",
+    "bytes": 945086
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\nutriexpert-flujo-integracion.finalize.json",
+    "summaryReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\nutriexpert-flujo-integracion.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\nutriexpert-flujo-integracion.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "not-declared",
+    "count": 0,
+    "guidance": "For a repository diagram, pin meta.repository and cite the source ranges on its primary elements, then rerun finalize."
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T00:05:59.040Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9273,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

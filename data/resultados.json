@@ -1,36 +1,55 @@
 {
   "usuario": {
-    "nombre": "Gabriel",
-    "dieta": "vegetariano",
-    "tiempoMax": 30,
+    "nombre": "Comensal",
+    "dieta": "omnivoro",
+    "tiempoMax": 45,
     "despensa": [
       "pasta",
       "tomate",
       "queso",
       "huevo",
-      "papa",
-      "cebolla",
-      "espinaca",
-      "albahaca"
+      "albahaca",
+      "quinua",
+      "palta",
+      "limon",
+      "lentejas",
+      "zanahoria",
+      "arroz",
+      "sillao",
+      "carne",
+      "pollo",
+      "pan",
+      "aji_amarillo",
+      "leche",
+      "arveja",
+      "pescado",
+      "zapallo",
+      "champinones",
+      "garbanzos",
+      "aceite",
+      "ajo",
+      "oregano",
+      "brocoli",
+      "choclo"
     ]
   },
   "estado_coherencia": true,
   "modulo_scala": {
     "modulo": "Scala",
-    "usuario": "Gabriel",
+    "usuario": "Comensal",
     "recomendados": [
       {
-        "id": "tortilla_de_espinaca",
-        "nombre": "Tortilla de espinaca",
-        "tipo": "vegetariano",
+        "id": "ensalada_quinua",
+        "nombre": "Ensalada de quinua",
+        "tipo": "vegano",
         "sinGluten": true,
         "bajoGlucosa": true,
         "tiempo": 15,
         "requeridos": [
-          "espinaca",
-          "huevo",
-          "cebolla",
-          "queso"
+          "quinua",
+          "tomate",
+          "palta",
+          "limon"
         ]
       },
       {
@@ -47,37 +66,66 @@
         ]
       },
       {
-        "id": "tortilla_verduras",
-        "nombre": "Tortilla de verduras",
-        "tipo": "vegetariano",
+        "id": "pescado_a_la_plancha",
+        "nombre": "Pescado a la plancha",
+        "tipo": "omnivoro",
         "sinGluten": true,
-        "bajoGlucosa": false,
+        "bajoGlucosa": true,
         "tiempo": 20,
         "requeridos": [
-          "huevo",
-          "papa",
-          "cebolla"
+          "pescado",
+          "limon",
+          "ajo",
+          "aceite"
         ]
       },
       {
-        "id": "tallarines_verdes",
-        "nombre": "Tallarines verdes",
-        "tipo": "vegetariano",
+        "id": "quinua_con_verduras",
+        "nombre": "Quinua con verduras salteadas",
+        "tipo": "vegano",
+        "sinGluten": true,
+        "bajoGlucosa": true,
+        "tiempo": 25,
+        "requeridos": [
+          "quinua",
+          "brocoli",
+          "zanahoria",
+          "choclo"
+        ]
+      },
+      {
+        "id": "arroz_con_pollo",
+        "nombre": "Arroz con pollo",
+        "tipo": "omnivoro",
         "sinGluten": false,
         "bajoGlucosa": false,
-        "tiempo": 30,
+        "tiempo": 40,
         "requeridos": [
-          "pasta",
-          "espinaca",
-          "queso",
-          "albahaca"
+          "arroz",
+          "pollo",
+          "arveja",
+          "zanahoria"
+        ]
+      },
+      {
+        "id": "aji_de_gallina",
+        "nombre": "Aji de gallina",
+        "tipo": "omnivoro",
+        "sinGluten": false,
+        "bajoGlucosa": false,
+        "tiempo": 45,
+        "requeridos": [
+          "pollo",
+          "pan",
+          "aji_amarillo",
+          "leche"
         ]
       }
     ],
     "menu_semanal": [
       {
         "dia": "Lunes",
-        "platillo": "Tortilla de espinaca"
+        "platillo": "Ensalada de quinua"
       },
       {
         "dia": "Martes",
@@ -85,50 +133,75 @@
       },
       {
         "dia": "Miércoles",
-        "platillo": "Tortilla de verduras"
+        "platillo": "Pescado a la plancha"
       },
       {
         "dia": "Jueves",
-        "platillo": "Tallarines verdes"
+        "platillo": "Quinua con verduras salteadas"
       },
       {
         "dia": "Viernes",
-        "platillo": "Tortilla de espinaca"
+        "platillo": "Arroz con pollo"
       },
       {
         "dia": "Sábado",
-        "platillo": "Pasta a la napolitana"
+        "platillo": "Aji de gallina"
       },
       {
         "dia": "Domingo",
-        "platillo": "Tortilla de verduras"
+        "platillo": "Ensalada de quinua"
       }
     ],
     "casi_posibles": [
       {
-        "platillo": "Ensalada de quinua",
-        "tiempo": 15,
-        "faltantes": [
-          "quinua",
-          "palta",
-          "limon"
-        ]
-      },
-      {
         "platillo": "Arroz chaufa de verduras",
         "tiempo": 25,
         "faltantes": [
-          "arroz",
-          "zanahoria",
-          "sillao"
+          "cebolla"
+        ]
+      },
+      {
+        "platillo": "Tortilla de verduras",
+        "tiempo": 20,
+        "faltantes": [
+          "papa",
+          "cebolla"
+        ]
+      },
+      {
+        "platillo": "Lomo saltado",
+        "tiempo": 30,
+        "faltantes": [
+          "cebolla",
+          "papa"
+        ]
+      },
+      {
+        "platillo": "Sopa de lentejas",
+        "tiempo": 40,
+        "faltantes": [
+          "cebolla"
+        ]
+      },
+      {
+        "platillo": "Tallarines verdes",
+        "tiempo": 30,
+        "faltantes": [
+          "espinaca"
+        ]
+      },
+      {
+        "platillo": "Ceviche de pescado",
+        "tiempo": 15,
+        "faltantes": [
+          "cebolla"
         ]
       },
       {
         "platillo": "Crema de zapallo",
         "tiempo": 25,
         "faltantes": [
-          "zapallo",
-          "leche"
+          "cebolla"
         ]
       },
       {
@@ -136,82 +209,117 @@
         "tiempo": 15,
         "faltantes": [
           "champiñones",
-          "aceite"
+          "cebolla"
+        ]
+      },
+      {
+        "platillo": "Guiso de garbanzos",
+        "tiempo": 35,
+        "faltantes": [
+          "espinaca"
+        ]
+      },
+      {
+        "platillo": "Pastel de papa",
+        "tiempo": 45,
+        "faltantes": [
+          "papa"
         ]
       },
       {
         "platillo": "Ensalada de palta y tomate",
         "tiempo": 10,
         "faltantes": [
-          "palta",
-          "limon"
+          "cebolla"
         ]
       },
       {
-        "platillo": "Quinua con verduras salteadas",
-        "tiempo": 25,
+        "platillo": "Pollo al horno con papas",
+        "tiempo": 45,
         "faltantes": [
-          "quinua",
-          "brocoli",
-          "zanahoria",
-          "choclo"
+          "papa"
+        ]
+      },
+      {
+        "platillo": "Tortilla de espinaca",
+        "tiempo": 15,
+        "faltantes": [
+          "espinaca",
+          "cebolla"
         ]
       }
     ]
   },
   "modulo_prolog": {
     "modulo": "Prolog",
-    "usuario": "Gabriel",
+    "usuario": "Comensal",
     "inferencias_recomendadas": [
       "pasta_napolitana",
-      "tortilla_verduras",
-      "tallarines_verdes",
-      "tortilla_de_espinaca"
+      "ensalada_quinua",
+      "aji_de_gallina",
+      "arroz_con_pollo",
+      "pescado_a_la_plancha",
+      "quinua_con_verduras"
     ],
     "inferencias_faltantes": {
-      "ensalada_quinua": [
-        "quinua",
-        "palta",
-        "limon"
-      ],
       "chaufa_verduras": [
-        "arroz",
-        "zanahoria",
-        "sillao"
+        "cebolla"
+      ],
+      "tortilla_verduras": [
+        "papa",
+        "cebolla"
+      ],
+      "lomo_saltado": [
+        "cebolla",
+        "papa"
+      ],
+      "sopa_lentejas": [
+        "cebolla"
+      ],
+      "tallarines_verdes": [
+        "espinaca"
+      ],
+      "ceviche_pescado": [
+        "cebolla"
       ],
       "crema_de_zapallo": [
-        "zapallo",
-        "leche"
+        "cebolla"
       ],
       "salteado_de_champinones": [
         "champiñones",
-        "aceite"
+        "cebolla"
+      ],
+      "guiso_de_garbanzos": [
+        "espinaca"
+      ],
+      "pastel_de_papa": [
+        "papa"
       ],
       "ensalada_de_palta_y_tomate": [
-        "palta",
-        "limon"
+        "cebolla"
       ],
-      "quinua_con_verduras": [
-        "quinua",
-        "brocoli",
-        "zanahoria",
-        "choclo"
+      "pollo_al_horno_con_papas": [
+        "papa"
+      ],
+      "tortilla_de_espinaca": [
+        "espinaca",
+        "cebolla"
       ]
     }
   },
   "platillos_recomendados": [
     {
-      "id": "tortilla_de_espinaca",
-      "nombre": "Tortilla de espinaca",
-      "tipo": "vegetariano",
+      "id": "ensalada_quinua",
+      "nombre": "Ensalada de quinua",
+      "tipo": "vegano",
       "sinGluten": true,
       "bajoGlucosa": true,
       "tiempo": 15,
       "requeridos": [
-        "espinaca",
-        "huevo",
-        "cebolla",
-        "queso"
+        "quinua",
+        "tomate",
+        "palta",
+        "limon"
       ]
     },
     {
@@ -228,37 +336,66 @@
       ]
     },
     {
-      "id": "tortilla_verduras",
-      "nombre": "Tortilla de verduras",
-      "tipo": "vegetariano",
+      "id": "pescado_a_la_plancha",
+      "nombre": "Pescado a la plancha",
+      "tipo": "omnivoro",
       "sinGluten": true,
-      "bajoGlucosa": false,
+      "bajoGlucosa": true,
       "tiempo": 20,
       "requeridos": [
-        "huevo",
-        "papa",
-        "cebolla"
+        "pescado",
+        "limon",
+        "ajo",
+        "aceite"
       ]
     },
     {
-      "id": "tallarines_verdes",
-      "nombre": "Tallarines verdes",
-      "tipo": "vegetariano",
+      "id": "quinua_con_verduras",
+      "nombre": "Quinua con verduras salteadas",
+      "tipo": "vegano",
+      "sinGluten": true,
+      "bajoGlucosa": true,
+      "tiempo": 25,
+      "requeridos": [
+        "quinua",
+        "brocoli",
+        "zanahoria",
+        "choclo"
+      ]
+    },
+    {
+      "id": "arroz_con_pollo",
+      "nombre": "Arroz con pollo",
+      "tipo": "omnivoro",
       "sinGluten": false,
       "bajoGlucosa": false,
-      "tiempo": 30,
+      "tiempo": 40,
       "requeridos": [
-        "pasta",
-        "espinaca",
-        "queso",
-        "albahaca"
+        "arroz",
+        "pollo",
+        "arveja",
+        "zanahoria"
+      ]
+    },
+    {
+      "id": "aji_de_gallina",
+      "nombre": "Aji de gallina",
+      "tipo": "omnivoro",
+      "sinGluten": false,
+      "bajoGlucosa": false,
+      "tiempo": 45,
+      "requeridos": [
+        "pollo",
+        "pan",
+        "aji_amarillo",
+        "leche"
       ]
     }
   ],
   "menu_semanal": [
     {
       "dia": "Lunes",
-      "platillo": "Tortilla de espinaca"
+      "platillo": "Ensalada de quinua"
     },
     {
       "dia": "Martes",
@@ -266,50 +403,75 @@
     },
     {
       "dia": "Miércoles",
-      "platillo": "Tortilla de verduras"
+      "platillo": "Pescado a la plancha"
     },
     {
       "dia": "Jueves",
-      "platillo": "Tallarines verdes"
+      "platillo": "Quinua con verduras salteadas"
     },
     {
       "dia": "Viernes",
-      "platillo": "Tortilla de espinaca"
+      "platillo": "Arroz con pollo"
     },
     {
       "dia": "Sábado",
-      "platillo": "Pasta a la napolitana"
+      "platillo": "Aji de gallina"
     },
     {
       "dia": "Domingo",
-      "platillo": "Tortilla de verduras"
+      "platillo": "Ensalada de quinua"
     }
   ],
   "platillos_faltantes": [
     {
-      "platillo": "Ensalada de quinua",
-      "tiempo": 15,
-      "faltantes": [
-        "quinua",
-        "palta",
-        "limon"
-      ]
-    },
-    {
       "platillo": "Arroz chaufa de verduras",
       "tiempo": 25,
       "faltantes": [
-        "arroz",
-        "zanahoria",
-        "sillao"
+        "cebolla"
+      ]
+    },
+    {
+      "platillo": "Tortilla de verduras",
+      "tiempo": 20,
+      "faltantes": [
+        "papa",
+        "cebolla"
+      ]
+    },
+    {
+      "platillo": "Lomo saltado",
+      "tiempo": 30,
+      "faltantes": [
+        "cebolla",
+        "papa"
+      ]
+    },
+    {
+      "platillo": "Sopa de lentejas",
+      "tiempo": 40,
+      "faltantes": [
+        "cebolla"
+      ]
+    },
+    {
+      "platillo": "Tallarines verdes",
+      "tiempo": 30,
+      "faltantes": [
+        "espinaca"
+      ]
+    },
+    {
+      "platillo": "Ceviche de pescado",
+      "tiempo": 15,
+      "faltantes": [
+        "cebolla"
       ]
     },
     {
       "platillo": "Crema de zapallo",
       "tiempo": 25,
       "faltantes": [
-        "zapallo",
-        "leche"
+        "cebolla"
       ]
     },
     {
@@ -317,25 +479,43 @@
       "tiempo": 15,
       "faltantes": [
         "champiñones",
-        "aceite"
+        "cebolla"
+      ]
+    },
+    {
+      "platillo": "Guiso de garbanzos",
+      "tiempo": 35,
+      "faltantes": [
+        "espinaca"
+      ]
+    },
+    {
+      "platillo": "Pastel de papa",
+      "tiempo": 45,
+      "faltantes": [
+        "papa"
       ]
     },
     {
       "platillo": "Ensalada de palta y tomate",
       "tiempo": 10,
       "faltantes": [
-        "palta",
-        "limon"
+        "cebolla"
       ]
     },
     {
-      "platillo": "Quinua con verduras salteadas",
-      "tiempo": 25,
+      "platillo": "Pollo al horno con papas",
+      "tiempo": 45,
       "faltantes": [
-        "quinua",
-        "brocoli",
-        "zanahoria",
-        "choclo"
+        "papa"
+      ]
+    },
+    {
+      "platillo": "Tortilla de espinaca",
+      "tiempo": 15,
+      "faltantes": [
+        "espinaca",
+        "cebolla"
       ]
     }
   ]

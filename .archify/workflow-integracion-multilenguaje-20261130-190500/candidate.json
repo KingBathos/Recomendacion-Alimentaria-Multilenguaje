@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "NutriExpert - Flujo de Integración Multilenguaje",
+    "subtitle": "Flujo de datos y coordinación entre Python (Integrador), Scala (Funcional) y Prolog (Lógico).",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "nutriexpert-flujo-integracion.html"
+  },
+  "lanes": [
+    { "id": "ui", "label": "Presentación (Web SPA / CLI)" },
+    { "id": "py", "label": "Python (Integrador & API FastAPI)" },
+    { "id": "scala", "label": "Scala (Lógica Funcional)" },
+    { "id": "prolog", "label": "Prolog (Inferencia Lógica Declarativa)" }
+  ],
+  "phases": [
+    { "id": "intake", "label": "1. Captura de Perfil", "fromCol": 0, "toCol": 1 },
+    { "id": "scala_phase", "label": "2. Procesamiento Funcional", "fromCol": 2, "toCol": 2, "variant": "emphasis" },
+    { "id": "prolog_phase", "label": "3. Inferencia Declarativa", "fromCol": 3, "toCol": 3, "variant": "emphasis" },
+    { "id": "integ_phase", "label": "4. Validación y Persistencia", "fromCol": 4, "toCol": 4, "variant": "default" },
+    { "id": "output_phase", "label": "5. Despliegue en UI / CLI", "fromCol": 5, "toCol": 5, "variant": "default" }
+  ],
+  "groups": [
+    { "id": "grp_py", "label": "Módulo Integrador Central", "lane": "py", "fromCol": 1, "toCol": 4, "variant": "emphasis" },
+    { "id": "grp_scala", "label": "Lógica Funcional Inmutable", "lane": "scala", "fromCol": 2, "toCol": 2, "variant": "default" },
+    { "id": "grp_prolog", "label": "Resolución de Cláusulas de Horn", "lane": "prolog", "fromCol": 3, "toCol": 3, "variant": "default" }
+  ],
+  "mainPath": [
+    "ui_user",
+    "py_intake",
+    "scala_service",
+    "py_bridge",
+    "prolog_engine",
+    "py_compare",
+    "ui_display"
+  ],
+  "nodes": [
+    {
+      "id": "ui_user",
+      "lane": "ui",
+      "col": 0,
+      "type": "external",
+      "label": "Comensal",
+      "sublabel": "dieta, tiempo y despensa",
+      "width": 140
+    },
+    {
+      "id": "py_intake",
+      "lane": "py",
+      "col": 1,
+      "type": "backend",
+      "label": "FastAPI / CLI",
+      "sublabel": "obtiene y valida perfil",
+      "tag": "UsuarioPayload",
+      "width": 140
+    },
+    {
+      "id": "scala_service",
+      "lane": "scala",
+      "col": 2,
+      "type": "backend",
+      "label": "MenuService (Scala)",
+      "sublabel": "filtra, ordena y menú 7d",
+      "tag": "orden superior",
+      "width": 140
+    },
+    {
+      "id": "py_bridge",
+      "lane": "py",
+      "col": 3,
+      "type": "backend",
+      "label": "Recepción y Consulta",
+      "sublabel": "recibe Scala y llama Prolog",
+      "width": 165
+    },
+    {
+      "id": "prolog_engine",
+      "lane": "prolog",
+      "col": 3,
+      "type": "database",
+      "label": "Motor Prolog",
+      "sublabel": "recomendar(Usuario, Platillo)",
+      "tag": "hechos + reglas",
+      "width": 165
+    },
+    {
+      "id": "py_compare",
+      "lane": "py",
+      "col": 4,
+      "type": "backend",
+      "label": "Validador y Persistencia",
+      "sublabel": "compara y guarda resultados.json",
+      "tag": "100% coherencia",
+      "width": 175
+    },
+    {
+      "id": "ui_display",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "Web SPA / CLI",
+      "sublabel": "platillos, menú y compras",
+      "width": 140
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-user-py",
+      "from": "ui_user",
+      "to": "py_intake",
+      "label": "dieta, tiempo y despensa",
+      "variant": "default"
+    },
+    {
+      "id": "e-py-scala",
+      "from": "py_intake",
+      "to": "scala_service",
+      "label": "usuario + catálogo",
+      "variant": "default"
+    },
+    {
+      "id": "e-scala-py",
+      "from": "scala_service",
+      "to": "py_bridge",
+      "label": "menú + faltantes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-py-prolog",
+      "from": "py_bridge",
+      "to": "prolog_engine",
+      "label": "consulta mismo perfil",
+      "variant": "default"
+    },
+    {
+      "id": "e-prolog-py",
+      "from": "prolog_engine",
+      "to": "py_compare",
+      "label": "platillos inferidos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-bridge-compare",
+      "from": "py_bridge",
+      "to": "py_compare",
+      "label": "pasa salida Scala",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-compare-ui",
+      "from": "py_compare",
+      "to": "ui_display",
+      "label": "200 OK consolidado",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "1. Captura y Normalización (Python)",
+      "items": [
+        "FastAPI / CLI recibe las preferencias del comensal: régimen dietario, tiempo máximo y lista de despensa",
+        "Estructura la entidad inmutable Usuario y valida los parámetros de entrada"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "2. Paradigmas Funcional y Lógico (Scala + Prolog)",
+      "items": [
+        "Scala evalúa el catálogo de 20 platillos mediante funciones puras (forall, filter), ordena por tiempo, estructura el menú de 7 días y deduce faltantes",
+        "Prolog aplica unificación sobre hechos.pl y reglas.pl con la meta recomendar(Usuario, Platillo) y negación por falla"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "3. Integración, Persistencia y Despliegue",
+      "items": [
+        "Python compara ambos conjuntos verificando el 100% de coherencia cruzada entre paradigmas",
+        "Persiste la salida estructurada en data/resultados.json y despacha la respuesta hacia la Web SPA y CLI (platillos viables, calendario semanal y compras)"
+      ]
+    }
+  ]
+}

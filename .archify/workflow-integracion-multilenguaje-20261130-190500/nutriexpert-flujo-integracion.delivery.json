@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b2b006f9-e395-4118-bc64-687f3056a9ea",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\candidate.json",
+  "output": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\workflow-integracion-multilenguaje-20261130-190500\\nutriexpert-flujo-integracion.html",
+  "specification": {
+    "sha256": "08cd3bd6c068acc6fef7c216516e568403480b6ea270e3321036f39998036648",
+    "bytes": 5673
+  },
+  "artifact": {
+    "sha256": "e2914a46db718c1fdc0924236ecc31ba3ab78619d3a689286d05fa66a1bbd916",
+    "bytes": 945086
+  }
+}

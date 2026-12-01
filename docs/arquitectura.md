@@ -115,7 +115,8 @@ Documentación interactiva disponible en `/docs` (Swagger UI) y `/openapi.json`.
 
 ## 6. Diagramas Interactivos Complementarios
 
-En la carpeta `.archify/` se incluyen tres diagramas HTML autónomos que detallan visualmente esta arquitectura:
+En la carpeta `.archify/` se incluyen diagramas HTML autónomos que detallan visualmente esta arquitectura:
+* Flujo de integración paso a paso: `.archify/workflow-integracion-multilenguaje-20261130-190500/nutriexpert-flujo-integracion.html`
 * Arquitectura general: `.archify/architecture-nutriexpert-20261129-164000/nutriexpert-architecture.html`
 * Secuencia del flujo de recomendación: `.archify/sequence-recommendation-flow-20261129-164000/recommendation-flow-sequence.html`
 * Modelo de clases y entidades del dominio: `.archify/class-nutriexpert-models-20261129-164000/nutriexpert-models-class.html`
