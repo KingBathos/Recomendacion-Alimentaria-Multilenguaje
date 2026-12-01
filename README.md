@@ -254,6 +254,7 @@ El sistema implementa una arquitectura multilenguaje que distribuye responsabili
 ### Diagramas Interactivos de Arquitectura y Diseño (Archify)
 El repositorio incluye diagramas autónomos en formato HTML interactivo (tema claro/oscuro, animación de flujo y exportación SVG/PNG):
 * **Flujo de Integración Multilenguaje:** `.archify/workflow-integracion-multilenguaje-20261130-190500/nutriexpert-flujo-integracion.html`
+* **Red Semántica del Dominio Culinario (Gabriel e Inferencia de Pasta a la napolitana):** `.archify/architecture-red-semantica-gabriel-20261130-191000/red-semantica-gabriel.html`
 * **Arquitectura Multilenguaje:** `.archify/architecture-nutriexpert-20261129-164000/nutriexpert-architecture.html`
 * **Secuencia de Recomendación (`POST /api/recomendar`):** `.archify/sequence-recommendation-flow-20261129-164000/recommendation-flow-sequence.html`
 * **Modelo de Clases y Entidades del Dominio:** `.archify/class-nutriexpert-models-20261129-164000/nutriexpert-models-class.html`

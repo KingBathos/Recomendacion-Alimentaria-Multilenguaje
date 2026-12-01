@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ec9eacd0-4c1b-4b8c-8780-c2543b271e69",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\architecture-red-semantica-gabriel-20261130-191000\\candidate.json",
+  "output": "C:\\Users\\Usuario\\Documents\\Proyectos\\Lenguajde de Programacion\\.archify\\architecture-red-semantica-gabriel-20261130-191000\\red-semantica-gabriel.html",
+  "specification": {
+    "sha256": "9f18cc4b4de171d1019a563f0ab67434300cc5fcab6d3288e545195ea92ce62d",
+    "bytes": 7791
+  },
+  "artifact": {
+    "sha256": "3b29917d27d6cd08ee0898e7bab25ea7d1833df52b4752c2633d0568c69c9b41",
+    "bytes": 964281
+  }
+}

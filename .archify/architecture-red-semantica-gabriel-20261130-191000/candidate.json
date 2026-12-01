@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "NutriExpert - Red Semántica del Dominio Culinario",
+    "subtitle": "Representación del conocimiento e inferencia lógica: Gabriel y Pasta a la napolitana.",
+    "output": "red-semantica-gabriel.html",
+    "quality_profile": "showcase",
+    "viewBox": [1200, 960]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "gabriel",
+      "type": "external",
+      "label": "Gabriel",
+      "sublabel": "Instancia Comensal",
+      "tag": "usuario(gabriel)",
+      "explanation": "Representa al usuario registrado con sus restricciones de dieta, tiempo y disponibilidad de despensa."
+    },
+    {
+      "id": "dieta_gabriel",
+      "type": "frontend",
+      "label": "Vegetariano",
+      "sublabel": "Régimen Dietario",
+      "tag": "dieta(gabriel, vegetariano)",
+      "explanation": "Restricción alimentaria que excluye carnes y pescados, pero admite derivados lácteos y huevos."
+    },
+    {
+      "id": "tiempo_gabriel",
+      "type": "frontend",
+      "label": "30 Minutos",
+      "sublabel": "Presupuesto Temporal",
+      "tag": "tiempo_disponible(gabriel, 30)",
+      "explanation": "Margen máximo en minutos disponible para la preparación de los alimentos."
+    },
+    {
+      "id": "despensa_gabriel",
+      "type": "database",
+      "label": "Despensa en Casa",
+      "sublabel": "pasta, tomate, queso, huevo...",
+      "tag": "tiene(gabriel, X)",
+      "explanation": "Inventario confirmado de insumos presentes en el hogar para el comensal Gabriel."
+    },
+    {
+      "id": "pasta_napolitana",
+      "type": "backend",
+      "label": "Pasta a la napolitana",
+      "sublabel": "Receta Gastronómica",
+      "tag": "platillo(pasta_napolitana)",
+      "explanation": "Entidad culinaria del catálogo con requerimientos y tiempos propios de cocción."
+    },
+    {
+      "id": "tipo_plato",
+      "type": "frontend",
+      "label": "Vegetariano",
+      "sublabel": "Clasificación Nutricional",
+      "tag": "tipo(pasta_napolitana, vegetariano)",
+      "explanation": "Tipología del platillo apto para regímenes vegetarianos y omnívoros."
+    },
+    {
+      "id": "tiempo_plato",
+      "type": "frontend",
+      "label": "20 Minutos",
+      "sublabel": "Tiempo de Cocción",
+      "tag": "tiempo(pasta_napolitana, 20)",
+      "explanation": "Duración de preparación estimada para la receta."
+    },
+    {
+      "id": "insumos_req",
+      "type": "database",
+      "label": "Insumos Requeridos",
+      "sublabel": "pasta, tomate, queso",
+      "tag": "ingrediente_req/2",
+      "explanation": "Conjunto de ingredientes indispensables para que la receta sea considerada viable."
+    },
+    {
+      "id": "regla_dieta",
+      "type": "security",
+      "label": "apto_dieta",
+      "sublabel": "vegetariano == vegetariano",
+      "tag": "Condición 1: Cumplida",
+      "explanation": "Unificación de la dieta del usuario con la tipología del platillo mediante la cláusula compatible(vegetariano, vegetariano)."
+    },
+    {
+      "id": "regla_tiempo",
+      "type": "security",
+      "label": "cabe_en_tiempo",
+      "sublabel": "20 min <= 30 min",
+      "tag": "Condición 2: Cumplida",
+      "explanation": "Comprobación aritmética de que el tiempo del platillo (20 min) no supera el margen disponible (30 min)."
+    },
+    {
+      "id": "regla_despensa",
+      "type": "security",
+      "label": "tiene_todo",
+      "sublabel": "pasta, tomate y queso presentes",
+      "tag": "Condición 3: Cumplida",
+      "explanation": "Verificación por negación por falla de que no existe ningún ingrediente faltante en la despensa."
+    },
+    {
+      "id": "meta_recomendar",
+      "type": "messagebus",
+      "label": "recomendar(gabriel, pasta_napolitana)",
+      "sublabel": "Conjunción de Horn = VERDADERO",
+      "tag": "Inferencia Exitosa",
+      "emphasis": true,
+      "explanation": "Resolución deductiva final: se satisfacen simultáneamente las tres cláusulas del cuerpo de la regla."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Entidad Comensal: Gabriel",
+      "wraps": ["gabriel", "dieta_gabriel", "tiempo_gabriel", "despensa_gabriel"]
+    },
+    {
+      "kind": "region",
+      "label": "Entidad Culinaria: Pasta a la napolitana",
+      "wraps": ["pasta_napolitana", "tipo_plato", "tiempo_plato", "insumos_req"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Motor Lógico: Resolución de Cláusulas de Horn",
+      "wraps": ["regla_dieta", "regla_tiempo", "regla_despensa", "meta_recomendar"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-gabriel-dieta",
+      "from": "gabriel",
+      "to": "dieta_gabriel",
+      "label": "dieta"
+    },
+    {
+      "id": "c-gabriel-tiempo",
+      "from": "gabriel",
+      "to": "tiempo_gabriel",
+      "label": "tiempo_disponible"
+    },
+    {
+      "id": "c-gabriel-despensa",
+      "from": "gabriel",
+      "to": "despensa_gabriel",
+      "label": "tiene (despensa)"
+    },
+    {
+      "id": "c-plato-tipo",
+      "from": "pasta_napolitana",
+      "to": "tipo_plato",
+      "label": "tipo"
+    },
+    {
+      "id": "c-plato-tiempo",
+      "from": "pasta_napolitana",
+      "to": "tiempo_plato",
+      "label": "tiempo"
+    },
+    {
+      "id": "c-plato-insumos",
+      "from": "pasta_napolitana",
+      "to": "insumos_req",
+      "label": "ingrediente_req"
+    },
+    {
+      "id": "c-eval-dieta-u",
+      "from": "dieta_gabriel",
+      "to": "regla_dieta",
+      "label": "comensal"
+    },
+    {
+      "id": "c-eval-dieta-p",
+      "from": "tipo_plato",
+      "to": "regla_dieta",
+      "label": "platillo"
+    },
+    {
+      "id": "c-eval-tiempo-u",
+      "from": "tiempo_gabriel",
+      "to": "regla_tiempo",
+      "label": "máximo 30"
+    },
+    {
+      "id": "c-eval-tiempo-p",
+      "from": "tiempo_plato",
+      "to": "regla_tiempo",
+      "label": "receta 20"
+    },
+    {
+      "id": "c-eval-despensa-u",
+      "from": "despensa_gabriel",
+      "to": "regla_despensa",
+      "label": "despensa"
+    },
+    {
+      "id": "c-eval-despensa-p",
+      "from": "insumos_req",
+      "to": "regla_despensa",
+      "label": "requeridos"
+    },
+    {
+      "id": "c-infer-dieta",
+      "from": "regla_dieta",
+      "to": "meta_recomendar",
+      "label": "apto_dieta = true",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-infer-tiempo",
+      "from": "regla_tiempo",
+      "to": "meta_recomendar",
+      "label": "cabe_en_tiempo = true",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-infer-despensa",
+      "from": "regla_despensa",
+      "to": "meta_recomendar",
+      "label": "tiene_todo = true",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Entidad Comensal (Gabriel)",
+      "items": [
+        "Nodo comensal con régimen vegetariano y 30 minutos de tiempo disponible",
+        "Predicado tiene/2 confirma insumos en casa: pasta, tomate, queso, huevo, papa, cebolla, espinaca y albahaca"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Entidad Culinaria (Pasta a la napolitana)",
+      "items": [
+        "Nodo platillo clasificado como vegetariano con 20 minutos de preparación",
+        "Predicado ingrediente_req/2 define los insumos obligatorios: pasta, tomate y queso"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Inferencia Lógica y Deducción",
+      "items": [
+        "apto_dieta(gabriel, pasta_napolitana) es verdadero por coincidencia de tipo y régimen",
+        "cabe_en_tiempo(gabriel, pasta_napolitana) es verdadero puesto que 20 =< 30",
+        "tiene_todo(gabriel, pasta_napolitana) es verdadero al estar el 100% de insumos en despensa",
+        "Conclusión final: recomendar(gabriel, pasta_napolitana) = VERDADERO"
+      ]
+    }
+  ]
+}
+
